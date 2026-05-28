@@ -1,0 +1,508 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww37860\viewh17480\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="de">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<title>Pr\'e9positions allemandes \'97 Syst\'e8me interactif</title>\
+<style>\
+* \{ box-sizing: border-box; margin: 0; padding: 0; \}\
+body \{ font-family: system-ui, -apple-system, sans-serif; background: #f2f1ed; min-height: 100vh; padding: 20px 12px 60px; display: flex; justify-content: center; \}\
+#app \{ width: 100%; max-width: 720px; \}\
+h1 \{ font-size: 15px; font-weight: 600; color: #333; text-align: center; margin-bottom: 12px; \}\
+.tabs \{ display: flex; background: #e8e6e0; border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 16px; \}\
+.tab-btn \{ flex: 1; padding: 9px 4px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; color: #888; transition: all 0.15s; \}\
+.tab-btn.active \{ background: #fff; color: #222; box-shadow: 0 1px 4px rgba(0,0,0,0.1); \}\
+.tab-btn:hover:not(.active) \{ color: #555; \}\
+.tab-content \{ display: none; \}\
+.tab-content.active \{ display: block; \}\
+svg \{ display: block; width: 100%; \}\
+.badge-g \{ cursor: pointer; \}\
+.legend-g \{ cursor: pointer; \}\
+.hint-text \{ text-align: center; font-size: 12px; color: #bbb; margin: 6px 0 2px; \}\
+.panel-empty \{ background: #ece9e3; border-radius: 12px; padding: 14px; text-align: center; font-size: 13px; color: #bbb; margin: 4px 0 16px; \}\
+.panel-card \{ margin: 4px 0 16px; padding: 16px 20px; background: #fff; border-radius: 12px; border: 0.5px solid #e5e5e5; \}\
+.panel-header \{ display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; \}\
+.case-tag \{ padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; border-width: 1px; border-style: solid; \}\
+.panel-rule \{ font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; \}\
+.wechsel-split \{ display: flex; border: 0.5px solid #e5e5e5; border-radius: 8px; overflow: hidden; margin-bottom: 8px; \}\
+.wechsel-half \{ flex: 1; padding: 11px 14px; \}\
+.wechsel-half:first-child \{ background: #fafafa; \}\
+.wechsel-half:last-child \{ background: #f4f8ff; border-left: 0.5px solid #e5e5e5; \}\
+.wechsel-label \{ font-size: 11px; font-weight: 600; margin-bottom: 5px; \}\
+.wechsel-de \{ font-size: 13px; color: #222; font-weight: 500; margin-bottom: 2px; \}\
+.wechsel-fr \{ font-size: 11px; color: #999; \}\
+.sec-label \{ font-size: 11px; color: #bbb; margin-bottom: 7px; \}\
+.pronouns \{ display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; \}\
+.pron-pill \{ display: flex; align-items: center; gap: 4px; padding: 4px 10px; background: #f5f5f5; border-radius: 8px; font-size: 12px; \}\
+.pron-nom \{ color: #888; \} .pron-arrow \{ color: #ccc; font-size: 10px; \} .pron-val \{ font-weight: 600; \}\
+.ex-row \{ padding-left: 12px; border-left-width: 2px; border-left-style: solid; margin-bottom: 8px; \}\
+.ex-row-w \{ padding-left: 12px; border-left-width: 2px; border-left-style: solid; margin-bottom: 0; \}\
+.ex-de \{ font-size: 13px; font-weight: 500; color: #222; margin-bottom: 2px; \}\
+.ex-fr \{ font-size: 12px; color: #888; \}\
+.w-cas-badge \{ display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 3px; margin-bottom: 3px; \}\
+.prep-header \{ display: flex; align-items: center; gap: 12px; margin-bottom: 14px; \}\
+.prep-big \{ font-size: 28px; font-weight: 700; letter-spacing: -0.02em; \}\
+.prep-tags \{ display: flex; flex-direction: column; gap: 4px; \}\
+.prep-case-tag \{ display: inline-block; padding: 2px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; border-width: 1px; border-style: solid; \}\
+.prep-question \{ font-size: 12px; color: #888; \}\
+.prep-examples-label \{ font-size: 11px; color: #bbb; margin-bottom: 10px; \}\
+.lesson-intro \{ background: #fff; border-radius: 12px; padding: 16px; border: 0.5px solid #e8e8e8; margin-bottom: 16px; \}\
+.lesson-intro h2 \{ font-size: 13px; font-weight: 600; color: #222; margin-bottom: 10px; \}\
+.principle-row \{ display: flex; gap: 8px; margin-bottom: 10px; \}\
+.principle-card \{ flex: 1; padding: 10px 12px; border-radius: 8px; \}\
+.principle-label \{ font-size: 12px; font-weight: 600; margin-bottom: 3px; \}\
+.lesson-note \{ font-size: 12px; color: #888; line-height: 1.6; \}\
+.lesson-group \{ margin-bottom: 20px; \}\
+.group-title \{ font-size: 11px; font-weight: 600; letter-spacing: 0.07em; padding-bottom: 7px; border-bottom: 1px solid #ece9e3; margin-bottom: 10px; \}\
+.ex-lesson \{ background: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; border: 0.5px solid #e8e8e8; \}\
+.ex-lesson-sentence \{ font-size: 15px; color: #222; margin-bottom: 7px; line-height: 1.6; \}\
+.hl \{ font-weight: 700; padding: 1px 4px; border-radius: 3px; \}\
+.ex-lesson-meta \{ display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; \}\
+.case-mini \{ font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; border-width: 1px; border-style: solid; \}\
+.ex-lesson-note \{ font-size: 12px; color: #888; \}\
+.ex-lesson-fr \{ font-size: 12px; color: #aaa; font-style: italic; margin-top: 3px; \}\
+.progress-wrap \{ background: #e0ddd7; border-radius: 99px; height: 5px; margin-bottom: 6px; overflow: hidden; \}\
+.progress-fill \{ height: 5px; background: #3c9e6e; border-radius: 99px; transition: width 0.4s; \}\
+.progress-label \{ font-size: 12px; color: #aaa; text-align: right; margin-bottom: 14px; \}\
+.char-palette \{ display: flex; align-items: center; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; \}\
+.char-palette span \{ font-size: 11px; color: #bbb; \}\
+.char-btn \{ padding: 3px 9px; background: #fff; border: 0.5px solid #ddd; border-radius: 5px; cursor: pointer; font-size: 13px; font-family: inherit; color: #444; \}\
+.char-btn:hover \{ background: #f5f5f5; \}\
+.exo-card \{ background: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; border: 0.5px solid #e8e8e8; transition: border-color 0.2s, background 0.2s; \}\
+.exo-card.correct \{ border-color: #3c9e6e; background: #f4fbf7; \}\
+.exo-card.incorrect \{ border-color: #d9534f; background: #fff5f5; \}\
+.exo-sentence \{ font-size: 13.5px; color: #222; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; line-height: 1.8; \}\
+.exo-num \{ font-size: 12px; color: #ccc; font-weight: 600; min-width: 24px; \}\
+.exo-input \{ width: 78px; padding: 5px 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; background: #fafafa; \}\
+.exo-input:focus \{ border-color: #aaa; background: #fff; \}\
+.exo-input.ok \{ border-color: #3c9e6e; background: #edf7f2; color: #256647; font-weight: 600; \}\
+.exo-input.ko \{ border-color: #d9534f; background: #fff0f0; \}\
+.exo-check \{ padding: 5px 11px; background: #333; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; \}\
+.exo-check:hover \{ background: #555; \}\
+.exo-check:disabled \{ background: #3c9e6e; cursor: default; \}\
+.exo-hint-btn \{ padding: 4px 8px; background: transparent; border: 0.5px solid #ddd; border-radius: 5px; cursor: pointer; font-size: 11px; color: #bbb; \}\
+.exo-hint-btn:hover \{ color: #777; \}\
+.exo-feedback \{ font-size: 12px; margin-top: 8px; padding: 8px 11px; border-radius: 7px; line-height: 1.6; display: none; \}\
+.exo-feedback.ok \{ background: #edf7f2; color: #256647; \}\
+.exo-feedback.ko \{ background: #fff0f0; color: #b03030; \}\
+.exo-hint-box \{ font-size: 11px; color: #888; margin-top: 5px; padding: 5px 10px; background: #f7f5f0; border-radius: 6px; display: none; \}\
+.btn-reset \{ display: block; width: 100%; margin-top: 14px; padding: 10px; background: #ece9e3; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; color: #888; font-weight: 500; \}\
+.btn-reset:hover \{ background: #e3e0d8; \}\
+</style>\
+</head>\
+<body>\
+<div id="app">\
+  <h1>&#127465;&#127466; Pr\'e9positions allemandes \'97 Syst\'e8me interactif</h1>\
+  <div class="tabs">\
+    <button class="tab-btn active" onclick="switchTab('diagram',this)">&#127756; Diagramme</button>\
+    <button class="tab-btn" onclick="switchTab('lesson',this)">&#128218; Le\'e7on</button>\
+    <button class="tab-btn" onclick="switchTab('exercises',this)">&#9999;&#65039; Exercices</button>\
+  </div>\
+  <div id="tab-diagram" class="tab-content active">\
+    <p class="hint-text">Cliquez sur une pr\'e9position pour voir ses 3 exemples</p>\
+    <svg id="diagram" viewBox="0 0 680 448"></svg>\
+    <div id="panel"></div>\
+  </div>\
+  <div id="tab-lesson" class="tab-content"><div id="lesson-root"></div></div>\
+  <div id="tab-exercises" class="tab-content">\
+    <div class="progress-wrap"><div class="progress-fill" id="prog-fill" style="width:0"></div></div>\
+    <div class="progress-label" id="prog-label">0 / 25 corrects</div>\
+    <div class="char-palette">\
+      <span>Caract\'e8res :</span>\
+      <button class="char-btn" onclick="ins('\'e4')">\'e4</button>\
+      <button class="char-btn" onclick="ins('\'f6')">\'f6</button>\
+      <button class="char-btn" onclick="ins('\'fc')">\'fc</button>\
+      <button class="char-btn" onclick="ins('\'df')">\'df</button>\
+      <button class="char-btn" onclick="ins('\'dc')">\'dc</button>\
+    </div>\
+    <div id="exo-root"></div>\
+    <button class="btn-reset" onclick="resetExo()">&#8635; R\'e9initialiser</button>\
+  </div>\
+</div>\
+<script>\
+function switchTab(n,b)\{document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');b.classList.add('active');\}\
+let lastInput=null;\
+document.addEventListener('focusin',e=>\{if(e.target.classList.contains('exo-input'))lastInput=e.target;\});\
+function ins(c)\{if(!lastInput)return;const p=lastInput.selectionStart;lastInput.value=lastInput.value.slice(0,p)+c+lastInput.value.slice(p);lastInput.selectionStart=lastInput.selectionEnd=p+1;lastInput.focus();\}\
+\
+const CX=340, CY=218;\
+\
+const CASES=[\
+  \{id:'akk',label:'Akkusativ',fill:'#D85A30',text:'#993C1D',startDeg:-90,rx:122,ry:43,\
+   question:'Wohin? \'97 direction / mouvement',\
+   rule:"Ces pr\'e9positions sont toujours \'e0 l'accusatif. La cible ou la destination re\'e7oit directement l'action.",\
+   preps:['durch','f\'fcr','gegen','ohne','um','bis','wider','entlang'],\
+   pronouns:[\{n:'ich',v:'mich'\},\{n:'du',v:'dich'\},\{n:'er',v:'ihn'\},\{n:'sie',v:'sie'\},\{n:'wir',v:'uns'\},\{n:'ihr',v:'euch'\},\{n:'sie(pl)',v:'sie'\}]\},\
+  \{id:'dat',label:'Dativ',fill:'#378ADD',text:'#185FA5',startDeg:-67,rx:192,ry:67,\
+   question:'Wo? \'97 lieu / position statique',\
+   rule:"Ces pr\'e9positions sont toujours au datif. Elles indiquent une position fixe, une provenance, un moyen ou une relation.",\
+   preps:['aus','bei','mit','nach','seit','von','zu','gegen\'fcber','ab','au\'dfer','dank','entgegen'],\
+   pronouns:[\{n:'ich',v:'mir'\},\{n:'du',v:'dir'\},\{n:'er',v:'ihm'\},\{n:'sie',v:'ihr'\},\{n:'wir',v:'uns'\},\{n:'ihr',v:'euch'\},\{n:'sie(pl)',v:'ihnen'\}]\},\
+  \{id:'wechsel',label:'Wechselpr\'e4p.',fill:'#BA7517',text:'#854F0B',startDeg:-44,rx:253,ry:88,\
+   question:'Wohin? \uc0\u8594  Akk.  \'b7  Wo? \u8594  Dat.',\
+   rule:"Ces pr\'e9positions changent de cas : mouvement vers un lieu \uc0\u8594  accusatif, position fixe \u8594  datif.",\
+   preps:['an','auf','hinter','in','neben','\'fcber','unter','vor','zwischen'],\
+   pronouns:null\},\
+  \{id:'gen',label:'G\'e9nitif',fill:'#1D9E75',text:'#0F6E56',startDeg:-21,rx:290,ry:101,\
+   question:'Cause \'b7 possession \'b7 relation temporelle',\
+   rule:"Usage formel/\'e9crit. Ces pr\'e9positions expriment la cause, la dur\'e9e, la relation spatiale ou l'appartenance.",\
+   preps:['trotz','w\'e4hrend','wegen','statt','au\'dferhalb','innerhalb','aufgrund','angesichts','oberhalb','unterhalb'],\
+   pronouns:null\}\
+];\
+\
+const PREP_EX=\{\
+  durch:[\
+    \{de:'Ich gehe durch den Park.',fr:'Je traverse le parc.'\},\
+    \{de:'Das Wasser fliesst durch den Tunnel.',fr:"L'eau coule \'e0 travers le tunnel."\},\
+    \{de:'Er l\'e4uft durch die ganze Stadt.',fr:'Il court \'e0 travers toute la ville.'\}\
+  ],\
+  'f\'fcr':[\
+    \{de:'Das Geschenk ist f\'fcr dich.',fr:'Le cadeau est pour toi.'\},\
+    \{de:'Er arbeitet f\'fcr die Firma.',fr:"Il travaille pour l'entreprise."\},\
+    \{de:'Sie lernt Deutsch f\'fcr ihren Job.',fr:"Elle apprend l'allemand pour son travail."\}\
+  ],\
+  gegen:[\
+    \{de:'Er k\'e4mpft gegen ihn.',fr:'Il se bat contre lui.'\},\
+    \{de:'Das Auto fuhr gegen die Wand.',fr:'La voiture est all\'e9e contre le mur.'\},\
+    \{de:'Wir spielen heute gegen das andere Team.',fr:"On joue contre l'autre \'e9quipe aujourd'hui."\}\
+  ],\
+  ohne:[\
+    \{de:'Sie geht ohne ihn spazieren.',fr:'Elle se prom\'e8ne sans lui.'\},\
+    \{de:'Ich trinke Kaffee ohne Zucker.',fr:'Je bois mon caf\'e9 sans sucre.'\},\
+    \{de:'Er reist ohne Gep\'e4ck.',fr:'Il voyage sans bagages.'\}\
+  ],\
+  um:[\
+    \{de:'Wir sitzen um den Tisch.',fr:'Nous sommes assis autour de la table.'\},\
+    \{de:'Das Flugzeug fliegt um die Welt.',fr:"L'avion fait le tour du monde."\},\
+    \{de:'Er geht um das Haus herum.',fr:'Il fait le tour de la maison.'\}\
+  ],\
+  bis:[\
+    \{de:'Ich fahre bis Berlin.',fr:"Je roule jusqu'\'e0 Berlin."\},\
+    \{de:'Das Caf\'e9 ist bis 22 Uhr ge\'f6ffnet.',fr:"Le caf\'e9 est ouvert jusqu'\'e0 22h."\},\
+    \{de:'Wir warten bis Freitag.',fr:"On attend jusqu'\'e0 vendredi."\}\
+  ],\
+  wider:[\
+    \{de:'Er handelt wider seinen Willen.',fr:'Il agit contre sa volont\'e9.'\},\
+    \{de:'Das ist wider alle Vernunft.',fr:'C\\'est contre toute raison.'\},\
+    \{de:'Sie gewinnt wider Erwarten.',fr:'Elle gagne contre toute attente.'\}\
+  ],\
+  entlang:[\
+    \{de:'Er l\'e4uft den Fluss entlang.',fr:'Il court le long de la rivi\'e8re.'\},\
+    \{de:'Wir fahren die K\'fcste entlang.',fr:'Nous longeons la c\'f4te en voiture.'\},\
+    \{de:'Sie spaziert die Stra\'dfe entlang.',fr:'Elle se prom\'e8ne le long de la rue.'\}\
+  ],\
+  aus:[\
+    \{de:'Er kommt aus Berlin.',fr:'Il vient de Berlin.'\},\
+    \{de:'Ich komme aus dem Bahnhof.',fr:'Je sors de la gare.'\},\
+    \{de:'Sie trinkt Wasser aus der Flasche.',fr:'Elle boit de l\\'eau \'e0 la bouteille.'\}\
+  ],\
+  bei:[\
+    \{de:'Ich bin bei der Arbeit.',fr:'Je suis au travail.'\},\
+    \{de:'Sie wohnt bei ihren Eltern.',fr:'Elle habite chez ses parents.'\},\
+    \{de:'Er kauft Brot beim B\'e4cker.',fr:'Il ach\'e8te du pain chez le boulanger.'\}\
+  ],\
+  mit:[\
+    \{de:'Ich fahre mit dem Bus.',fr:'Je prends le bus.'\},\
+    \{de:'Ich bin mit dem Kollegen zusammen.',fr:'Je suis avec le coll\'e8gue.'\},\
+    \{de:'Sie schreibt mit dem Stift.',fr:'Elle \'e9crit avec le stylo.'\}\
+  ],\
+  nach:[\
+    \{de:'Nach der Arbeit gehe ich schlafen.',fr:'Apr\'e8s le travail, je vais me coucher.'\},\
+    \{de:'Er f\'e4hrt nach Berlin.',fr:'Il va \'e0 Berlin.'\},\
+    \{de:'Nach dem Essen trinke ich Kaffee.',fr:'Apr\'e8s le repas, je bois un caf\'e9.'\}\
+  ],\
+  seit:[\
+    \{de:'Ich lerne seit drei Jahren Deutsch.',fr:"J'apprends l'allemand depuis trois ans."\},\
+    \{de:'Sie wartet seit einer Stunde.',fr:'Elle attend depuis une heure.'\},\
+    \{de:'Seit dem Unfall f\'e4hrt er nicht mehr.',fr:"Depuis l'accident, il ne conduit plus."\}\
+  ],\
+  von:[\
+    \{de:'Ich komme von der Arbeit.',fr:'Je rentre du travail.'\},\
+    \{de:'Das ist ein Geschenk von meiner Freundin.',fr:"C'est un cadeau de mon amie."\},\
+    \{de:'Von hier aus kann man den Berg sehen.',fr:"D'ici, on peut voir la montagne."\}\
+  ],\
+  zu:[\
+    \{de:'Ich gehe zu dem Arzt.',fr:'Je vais chez le m\'e9decin.'\},\
+    \{de:'Er f\'e4hrt zu der Arbeit.',fr:'Il va au travail.'\},\
+    \{de:'Sie kommt zu mir nach Hause.',fr:'Elle vient chez moi.'\}\
+  ],\
+  'gegen\'fcber':[\
+    \{de:'Er wohnt gegen\'fcber dem Bahnhof.',fr:'Il habite en face de la gare.'\},\
+    \{de:'Sie sitzt mir gegen\'fcber.',fr:'Elle est assise en face de moi.'\},\
+    \{de:'Die Bank liegt gegen\'fcber dem Hotel.',fr:"La banque se trouve en face de l'h\'f4tel."\}\
+  ],\
+  ab:[\
+    \{de:'Ab dem 1. Januar gilt die neue Regel.',fr:'\'c0 partir du 1er janvier, la nouvelle r\'e8gle s\\'applique.'\},\
+    \{de:'Ab hier ist die Stra\'dfe gesperrt.',fr:'\'c0 partir d\\'ici, la rue est ferm\'e9e.'\},\
+    \{de:'Der Zug f\'e4hrt ab dem Hauptbahnhof.',fr:'Le train part de la gare centrale.'\}\
+  ],\
+  'au\'dfer':[\
+    \{de:'Au\'dfer ihm war niemand da.',fr:'Personne d\\'autre n\\'\'e9tait l\'e0.'\},\
+    \{de:'Au\'dfer der Chefin kannte keiner die Antwort.',fr:'\'c0 part la cheffe, personne ne connaissait la r\'e9ponse.'\},\
+    \{de:'Er ist au\'dfer sich vor Freude.',fr:'Il est hors de lui de joie.'\}\
+  ],\
+  dank:[\
+    \{de:'Dank dem Arzt bin ich gesund.',fr:'Gr\'e2ce au m\'e9decin, je suis en bonne sant\'e9.'\},\
+    \{de:'Dank ihrer Hilfe haben wir gewonnen.',fr:'Gr\'e2ce \'e0 son aide, nous avons gagn\'e9.'\},\
+    \{de:'Dank dem guten Wetter war der Ausflug toll.',fr:'Gr\'e2ce au beau temps, la sortie \'e9tait super.'\}\
+  ],\
+  entgegen:[\
+    \{de:'Entgegen meiner Erwartung war es sch\'f6n.',fr:'Contrairement \'e0 mon attente, c\\'\'e9tait beau.'\},\
+    \{de:'Er l\'e4uft dem Verkehr entgegen.',fr:'Il marche en sens inverse de la circulation.'\},\
+    \{de:'Entgegen dem Rat des Arztes raucht er.',fr:'Contrairement au conseil du m\'e9decin, il fume.'\}\
+  ],\
+  an:[\
+    \{de:'Ich h\'e4nge das Bild an die Wand.',fr:"J'accroche le tableau au mur.",cas:'akk'\},\
+    \{de:'Das Bild h\'e4ngt an der Wand.',fr:'Le tableau est accroch\'e9 au mur.',cas:'dat'\},\
+    \{de:'Er steht an der T\'fcr und wartet.',fr:'Il se tient \'e0 la porte et attend.',cas:'dat'\}\
+  ],\
+  auf:[\
+    \{de:'Ich lege das Buch auf den Tisch.',fr:'Je pose le livre sur la table.',cas:'akk'\},\
+    \{de:'Das Buch liegt auf dem Tisch.',fr:'Le livre est sur la table.',cas:'dat'\},\
+    \{de:'Das Kind sitzt auf dem Boden.',fr:"L'enfant est assis par terre.",cas:'dat'\}\
+  ],\
+  hinter:[\
+    \{de:'Er geht hinter das Haus.',fr:'Il va derri\'e8re la maison.',cas:'akk'\},\
+    \{de:'Er steht hinter dem Haus.',fr:'Il se tient derri\'e8re la maison.',cas:'dat'\},\
+    \{de:'Das Auto parkt hinter dem Geb\'e4ude.',fr:'La voiture est gar\'e9e derri\'e8re le b\'e2timent.',cas:'dat'\}\
+  ],\
+  in:[\
+    \{de:'Ich gehe in den Supermarkt.',fr:'Je vais au supermarch\'e9.',cas:'akk'\},\
+    \{de:'Ich bin in dem Supermarkt.',fr:'Je suis dans le supermarch\'e9.',cas:'dat'\},\
+    \{de:'Er legt die Schl\'fcssel in die Schublade.',fr:'Il met les cl\'e9s dans le tiroir.',cas:'akk'\}\
+  ],\
+  neben:[\
+    \{de:'Er stellt den Stuhl neben den Tisch.',fr:'Il place la chaise \'e0 c\'f4t\'e9 de la table.',cas:'akk'\},\
+    \{de:'Der Stuhl steht neben dem Tisch.',fr:'La chaise est \'e0 c\'f4t\'e9 de la table.',cas:'dat'\},\
+    \{de:'Das Caf\'e9 ist neben der Bank.',fr:'Le caf\'e9 est \'e0 c\'f4t\'e9 de la banque.',cas:'dat'\}\
+  ],\
+  '\'fcber':[\
+    \{de:'Der Vogel fliegt \'fcber den See.',fr:"L'oiseau vole au-dessus du lac.",cas:'akk'\},\
+    \{de:'Das Flugzeug kreist \'fcber dem See.',fr:"L'avion tourne au-dessus du lac.",cas:'dat'\},\
+    \{de:'Sie h\'e4ngt eine Lampe \'fcber den Tisch.',fr:'Elle accroche une lampe au-dessus de la table.',cas:'akk'\}\
+  ],\
+  unter:[\
+    \{de:'Die Katze kriecht unter das Bett.',fr:'Le chat se glisse sous le lit.',cas:'akk'\},\
+    \{de:'Die Katze schl\'e4ft unter dem Bett.',fr:'Le chat dort sous le lit.',cas:'dat'\},\
+    \{de:'Er stellt die Schuhe unter den Schrank.',fr:"Il met les chaussures sous l'armoire.",cas:'akk'\}\
+  ],\
+  vor:[\
+    \{de:'Er stellt das Auto vor die Garage.',fr:'Il gare la voiture devant le garage.',cas:'akk'\},\
+    \{de:'Das Auto steht vor der Garage.',fr:'La voiture est devant le garage.',cas:'dat'\},\
+    \{de:'Sie wartet vor dem Eingang.',fr:"Elle attend devant l'entr\'e9e.",cas:'dat'\}\
+  ],\
+  zwischen:[\
+    \{de:'Er stellt die Vase zwischen die B\'fccher.',fr:'Il place le vase entre les livres.',cas:'akk'\},\
+    \{de:'Die Vase steht zwischen den B\'fcchern.',fr:'Le vase est entre les livres.',cas:'dat'\},\
+    \{de:'Das Kind sitzt zwischen den Eltern.',fr:"L'enfant est assis entre ses parents.",cas:'dat'\}\
+  ],\
+  trotz:[\
+    \{de:'Trotz des Regens gehe ich spazieren.',fr:'Malgr\'e9 la pluie, je me prom\'e8ne.'\},\
+    \{de:'Trotz der M\'fcdigkeit arbeitet er weiter.',fr:'Malgr\'e9 la fatigue, il continue \'e0 travailler.'\},\
+    \{de:'Trotz des L\'e4rms schl\'e4ft sie gut.',fr:'Malgr\'e9 le bruit, elle dort bien.'\}\
+  ],\
+  'w\'e4hrend':[\
+    \{de:'W\'e4hrend des Films schlief er ein.',fr:"Pendant le film, il s'est endormi."\},\
+    \{de:'W\'e4hrend der Pause trinke ich Kaffee.',fr:'Pendant la pause, je bois un caf\'e9.'\},\
+    \{de:'W\'e4hrend der Reise liest sie ein Buch.',fr:'Pendant le voyage, elle lit un livre.'\}\
+  ],\
+  wegen:[\
+    \{de:'Wegen der Pr\'fcfung lerne ich viel.',fr:"\'c0 cause de l'examen, j'\'e9tudie beaucoup."\},\
+    \{de:'Wegen des Wetters bleiben wir zu Hause.',fr:'\'c0 cause du temps, on reste \'e0 la maison.'\},\
+    \{de:'Wegen des Staus komme ich zu sp\'e4t.',fr:'\'c0 cause des embouteillages, j\\'arrive en retard.'\}\
+  ],\
+  statt:[\
+    \{de:'Statt des Kaffees trinke ich Tee.',fr:'Au lieu du caf\'e9, je bois du th\'e9.'\},\
+    \{de:'Er nimmt den Zug statt des Autos.',fr:'Il prend le train au lieu de la voiture.'\},\
+    \{de:'Sie isst Obst statt der Schokolade.',fr:'Elle mange des fruits au lieu du chocolat.'\}\
+  ],\
+  'au\'dferhalb':[\
+    \{de:'Das Restaurant liegt au\'dferhalb der Stadt.',fr:'Le restaurant est en dehors de la ville.'\},\
+    \{de:'Er wohnt au\'dferhalb des Stadtzentrums.',fr:'Il habite en dehors du centre-ville.'\},\
+    \{de:'Die Fabrik befindet sich au\'dferhalb des Dorfes.',fr:"L'usine se trouve en dehors du village."\}\
+  ],\
+  innerhalb:[\
+    \{de:'Innerhalb des Geb\'e4udes ist es warm.',fr:"\'c0 l'int\'e9rieur du b\'e2timent, il fait chaud."\},\
+    \{de:'Das muss innerhalb einer Woche erledigt werden.',fr:'Cela doit \'eatre fait dans la semaine.'\},\
+    \{de:'Innerhalb der Stadt gibt es viele Parks.',fr:"\'c0 l'int\'e9rieur de la ville, il y a beaucoup de parcs."\}\
+  ],\
+  aufgrund:[\
+    \{de:'Aufgrund des Regens bleiben wir drinnen.',fr:"\'c0 cause de la pluie, nous restons \'e0 l'int\'e9rieur."\},\
+    \{de:'Aufgrund seiner Erfahrung bekam er den Job.',fr:'Gr\'e2ce \'e0 son exp\'e9rience, il a obtenu le poste.'\},\
+    \{de:'Aufgrund des Unfalls gab es Stau.',fr:"\'c0 cause de l'accident, il y avait des embouteillages."\}\
+  ],\
+  angesichts:[\
+    \{de:'Angesichts der Lage m\'fcssen wir handeln.',fr:'Face \'e0 la situation, nous devons agir.'\},\
+    \{de:'Angesichts seiner Leistungen verdient er mehr.',fr:'Vu ses performances, il m\'e9rite plus.'\},\
+    \{de:'Angesichts der Krise sparen alle.',fr:'Face \'e0 la crise, tout le monde \'e9conomise.'\}\
+  ],\
+  oberhalb:[\
+    \{de:'Oberhalb der Wolken scheint die Sonne.',fr:'Au-dessus des nuages, le soleil brille.'\},\
+    \{de:'Das Hotel liegt oberhalb der Stadt.',fr:"L'h\'f4tel est situ\'e9 au-dessus de la ville."\},\
+    \{de:'Oberhalb von 2000 Metern liegt Schnee.',fr:"Au-dessus de 2000 m\'e8tres, il y a de la neige."\}\
+  ],\
+  unterhalb:[\
+    \{de:'Unterhalb des Berges liegt ein See.',fr:'En dessous de la montagne, il y a un lac.'\},\
+    \{de:'Das Dorf liegt unterhalb des Schlosses.',fr:'Le village est situ\'e9 en dessous du ch\'e2teau.'\},\
+    \{de:'Unterhalb des Gefrierpunkts friert Wasser.',fr:"En dessous du point de cong\'e9lation, l'eau g\'e8le."\}\
+  ]\
+\};\
+\
+function svgE(tag,a,txt)\{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e;\}\
+function gpos(cx,cy,rx,ry,n,deg)\{const s=deg*Math.PI/180;return Array.from(\{length:n\},(_,i)=>(\{x:Math.round(cx+rx*Math.cos(s+2*Math.PI*i/n)),y:Math.round(cy+ry*Math.sin(s+2*Math.PI*i/n))\}));\}\
+\
+let selC=null,selP=null;\
+\
+function renderDiagram()\{\
+  const svg=document.getElementById('diagram');svg.innerHTML='';\
+  [...CASES].reverse().forEach(c=>\{\
+    const ring=selC===c.id;\
+    const pts=gpos(CX,CY,c.rx,c.ry,c.preps.length,c.startDeg);\
+    svg.appendChild(svgE('ellipse',\{cx:CX,cy:CY,rx:c.rx,ry:c.ry,fill:'none',stroke:c.fill,'stroke-width':ring?1.8:0.7,'stroke-opacity':ring?0.55:0.2,'stroke-dasharray':'6 4'\}));\
+    c.preps.forEach((prep,i)=>\{\
+      const sel=selC===c.id&&selP===prep;\
+      const bw=Math.max(prep.length*7+14,36);\
+      const bh=18;\
+      const g=svgE('g',\{class:'badge-g'\});\
+      g.appendChild(svgE('rect',\{x:pts[i].x-bw/2,y:pts[i].y-bh/2,width:bw,height:bh,rx:9,fill:sel?c.fill:'#fff',stroke:c.fill,'stroke-width':sel?1.5:0.5,'stroke-opacity':ring||sel?1:0.32\}));\
+      g.appendChild(svgE('text',\{x:pts[i].x,y:pts[i].y,'text-anchor':'middle','dominant-baseline':'central','font-size':10,'font-weight':sel?600:400,fill:sel?'#fff':ring?c.text:'#aaa'\},prep));\
+      g.addEventListener('click',()=>\{if(selC===c.id&&selP===prep)\{selC=null;selP=null;\}else\{selC=c.id;selP=prep;\}renderDiagram();\});\
+      svg.appendChild(g);\
+    \});\
+  \});\
+  svg.appendChild(svgE('circle',\{cx:CX,cy:CY,r:52,fill:'#fff',stroke:'#ddd','stroke-width':0.5\}));\
+  svg.appendChild(svgE('circle',\{cx:CX,cy:CY,r:46,fill:'none',stroke:'#eee','stroke-width':0.5,'stroke-dasharray':'3 3'\}));\
+  svg.appendChild(svgE('text',\{x:CX,y:CY-9,'text-anchor':'middle','font-size':9,fill:'#ccc'\},'GRAMMATIK'));\
+  svg.appendChild(svgE('text',\{x:CX,y:CY+8,'text-anchor':'middle','font-size':13,'font-weight':500,fill:'#333'\},'PR\'c4P.'));\
+  CASES.forEach((c,i)=>\{\
+    const lx=58+i*144;const g=svgE('g',\{class:'legend-g'\});\
+    g.appendChild(svgE('rect',\{x:lx,y:431,width:8,height:8,rx:2,fill:c.fill,opacity:selC===c.id?1:0.45\}));\
+    g.appendChild(svgE('text',\{x:lx+12,y:435,'font-size':11,'dominant-baseline':'central','font-weight':selC===c.id?600:400,fill:selC===c.id?c.text:'#aaa'\},c.label));\
+    g.addEventListener('click',()=>\{if(selC===c.id&&!selP)selC=null;else\{selC=c.id;selP=null;\}renderDiagram();\});\
+    svg.appendChild(g);\
+  \});\
+  renderPanel();\
+\}\
+\
+function renderPanel()\{\
+  const panel=document.getElementById('panel');\
+  const ac=CASES.find(c=>c.id===selC);\
+  if(!ac)\{panel.innerHTML='<div class="panel-empty">Cliquez sur une pr\'e9position pour voir ses 3 exemples, ou sur un anneau dans la l\'e9gende.</div>';return;\}\
+  if(selP)\{\
+    const exs=PREP_EX[selP]||[];\
+    const isW=ac.id==='wechsel';\
+    let exH='';\
+    if(isW)\{\
+      const e0=exs[0],e1=exs[1];\
+      exH='<div class="wechsel-split">'\
+        +'<div class="wechsel-half"><div class="wechsel-label" style="color:#993C1D">Akkusativ \'97 Wohin? (mouvement)</div><div class="wechsel-de">'+e0.de+'</div><div class="wechsel-fr">'+e0.fr+'</div></div>'\
+        +'<div class="wechsel-half"><div class="wechsel-label" style="color:#185FA5">Dativ \'97 Wo? (position)</div><div class="wechsel-de">'+e1.de+'</div><div class="wechsel-fr">'+e1.fr+'</div></div>'\
+        +'</div>';\
+      if(exs[2])\{const e2=exs[2];const isA=e2.cas==='akk';const col=isA?'#993C1D':'#185FA5';const bg=isA?'#fef0ec':'#edf3fd';const lbl=isA?'Akkusativ':'Dativ';exH+='<div class="ex-row-w" style="border-left-color:'+ac.fill+'"><div><span class="w-cas-badge" style="color:'+col+';background:'+bg+'">'+lbl+'</span></div><div class="ex-de">'+e2.de+'</div><div class="ex-fr">'+e2.fr+'</div></div>';\}\
+    \}else\{\
+      exH=exs.map(ex=>'<div class="ex-row" style="border-left-color:'+ac.fill+'"><div class="ex-de">'+ex.de+'</div><div class="ex-fr">'+ex.fr+'</div></div>').join('');\
+    \}\
+    panel.innerHTML='<div class="panel-card" style="border-left:3px solid '+ac.fill+'"><div class="prep-header"><span class="prep-big" style="color:'+ac.fill+'">'+selP+'</span><div class="prep-tags"><span class="prep-case-tag" style="color:'+ac.text+';border-color:'+ac.fill+'">'+ac.label+'</span><span class="prep-question">'+ac.question+'</span></div></div><p class="prep-examples-label">3 exemples avec \'ab '+selP+' \'bb</p>'+exH+'</div>';\
+    return;\
+  \}\
+  const pronounsH=ac.pronouns?'<p class="sec-label">Pronoms personnels</p><div class="pronouns">'+ac.pronouns.map((\{n,v\})=>'<div class="pron-pill"><span class="pron-nom">'+n+'</span><span class="pron-arrow">\uc0\u8594 </span><span class="pron-val" style="color:'+ac.fill+'">'+v+'</span></div>').join('')+'</div>':'';\
+  const wH=ac.id==='wechsel'?'<div class="wechsel-split"><div class="wechsel-half"><div class="wechsel-label" style="color:#993C1D">Wohin? \uc0\u8594  Accusatif</div><div class="wechsel-de">Er geht <em>in die</em> K\'fcche.</div><div class="wechsel-fr">Il entre dans la cuisine.</div></div><div class="wechsel-half"><div class="wechsel-label" style="color:#185FA5">Wo? \u8594  Datif</div><div class="wechsel-de">Er ist <em>in der</em> K\'fcche.</div><div class="wechsel-fr">Il est dans la cuisine.</div></div></div>':'';\
+  const prepClickH='<p class="sec-label" style="margin-top:12px">Cliquez sur une pr\'e9position ci-dessus pour ses 3 exemples</p><div style="display:flex;flex-wrap:wrap;gap:5px">'+ac.preps.map(p=>'<span style="padding:2px 9px;border-radius:7px;font-size:12px;cursor:pointer;background:'+ac.fill+'18;color:'+ac.text+';border:0.5px solid '+ac.fill+'" onclick="selP=\\''+p+'\\';renderDiagram()">'+p+'</span>').join('')+'</div>';\
+  panel.innerHTML='<div class="panel-card" style="border-left:3px solid '+ac.fill+'"><div class="panel-header"><span class="case-tag" style="color:'+ac.text+';border-color:'+ac.fill+'">'+ac.label+'</span><span style="font-size:13px;font-weight:500;color:#222">'+ac.question+'</span></div><p class="panel-rule">'+ac.rule+'</p>'+wH+pronounsH+prepClickH+'</div>';\
+\}\
+\
+function hl(t,c,b)\{return'<span class="hl" style="color:'+c+';background:'+b+'">'+t+'</span>';\}\
+const LG=[\
+  \{title:'1 \'97 Mouvement vs Position',color:'#BA7517',items:[\
+    \{s:'Ich gehe '+hl('IN DEN','#D85A30','#fef0ec')+' Bahnhof.',fr:"J'entre dans la gare.",cl:'Akkusativ',cc:'#D85A30',cb:'#fef0ec',note:'gehen \uc0\u8594  mouvement \u8594  Akk \'b7 der Bahnhof (masc.) \u8594  den'\},\
+    \{s:'Ich bin '+hl('IN DEM','#185FA5','#edf3fd')+' Bahnhof.',fr:'Je suis dans la gare.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'sein \uc0\u8594  position fixe \u8594  Dat \'b7 der Bahnhof \u8594  dem (im Bahnhof)'\},\
+  ]\},\
+  \{title:'2 \'97 AUS, VON, ZU',color:'#378ADD',items:[\
+    \{s:'Ich komme '+hl('AUS DEM','#185FA5','#edf3fd')+' Bahnhof.',fr:'Je sors de la gare.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'aus = sortir de \uc0\u8594  toujours Dativ \'b7 der Bahnhof \u8594  dem'\},\
+    \{s:'Ich komme '+hl('VON DEM','#185FA5','#edf3fd')+' Bahnhof und gehe '+hl('ZU DEM','#185FA5','#edf3fd')+' Arzt.',fr:'Je viens de la gare et je vais chez le m\'e9decin.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'von = provenance \'b7 zu = destination \uc0\u8594  tous deux toujours Dativ'\},\
+  ]\},\
+  \{title:'3 \'97 VON\'85BIS : le temps',color:'#7F77DD',items:[\
+    \{s:'Ich arbeite '+hl('VON 9:00 BIS 17:00 Uhr','#7F77DD','#f0effe')+'.',fr:'Je travaille de 9h \'e0 17h.',cl:'Temps',cc:'#7F77DD',cb:'#f0effe',note:"von\'85bis = de\'85\'e0 (dur\'e9e temporelle). Pas d'article avec les heures."\},\
+  ]\},\
+  \{title:'4 \'97 BEI / ZU / VON / F\'dcR',color:'#378ADD',items:[\
+    \{s:'Ich bin '+hl('BEI DER','#185FA5','#edf3fd')+' Arbeit.',fr:'Je suis au travail.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'bei = \'eatre quelque part \uc0\u8594  Dativ \'b7 die Arbeit (f\'e9m.) \u8594  bei der'\},\
+    \{s:'Ich gehe '+hl('ZU DER','#185FA5','#edf3fd')+' Arbeit.',fr:'Je vais au travail.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'zu = aller vers \uc0\u8594  toujours Dativ \'b7 die Arbeit \u8594  zu der (zur)'\},\
+    \{s:'Ich komme '+hl('VON DER','#185FA5','#edf3fd')+' Arbeit.',fr:'Je rentre du travail.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'von = venir de \uc0\u8594  toujours Dativ \'b7 die Arbeit \u8594  von der'\},\
+    \{s:'Ich arbeite '+hl('F\'dcR DIE','#D85A30','#fef0ec')+' Firma.',fr:"Je travaille pour l'entreprise.",cl:'Akkusativ',cc:'#D85A30',cb:'#fef0ec',note:"f\'fcr = pour \uc0\u8594  toujours Akkusativ \'b7 die Firma (f\'e9m.) \u8594  f\'fcr die"\},\
+    \{s:'Ich arbeite '+hl('BEI DER','#185FA5','#edf3fd')+' Firma.',fr:"Je travaille chez l'entreprise.",cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'bei = travailler chez (employeur) \uc0\u8594  Dativ \'b7 die Firma \u8594  bei der'\},\
+  ]\},\
+  \{title:"5 \'97 BEI & MIT",color:'#378ADD',items:[\
+    \{s:'Ich bin '+hl('BEI','#185FA5','#edf3fd')+' meinen Eltern.',fr:'Je suis chez mes parents.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:"bei + personne = chez quelqu'un \uc0\u8594  Dativ \'b7 meinen = Dat. pluriel"\},\
+    \{s:'Ich bin '+hl('MIT DEM','#185FA5','#edf3fd')+' Kollegen zusammen.',fr:'Je suis avec le coll\'e8gue.',cl:'Dativ',cc:'#185FA5',cb:'#edf3fd',note:'mit = avec \uc0\u8594  toujours Dativ \'b7 der Kollege \u8594  mit dem'\},\
+  ]\}\
+];\
+function renderLesson()\{\
+  const root=document.getElementById('lesson-root');\
+  const gH=LG.map(g=>'<div class="lesson-group"><div class="group-title" style="color:'+g.color+'">'+g.title+'</div>'+g.items.map(it=>'<div class="ex-lesson" style="border-left:3px solid '+it.cc+'"><div class="ex-lesson-sentence">'+it.s+'</div><div class="ex-lesson-meta"><span class="case-mini" style="color:'+it.cc+';border-color:'+it.cc+';background:'+it.cb+'">'+it.cl+'</span><span class="ex-lesson-note">'+it.note+'</span></div><div class="ex-lesson-fr">\uc0\u8594  '+it.fr+'</div></div>').join('')+'</div>').join('');\
+  root.innerHTML='<div class="lesson-intro"><h2>&#128161; Le principe central</h2><div class="principle-row"><div class="principle-card" style="background:#fef0ec;border-left:3px solid #D85A30"><div class="principle-label" style="color:#993C1D">Wohin? \uc0\u8594  Accusatif</div><div style="font-size:12px;color:#555">Mouvement vers un lieu</div><div style="font-size:11px;color:#888;margin-top:3px">in + den / die / das</div></div><div class="principle-card" style="background:#edf3fd;border-left:3px solid #378ADD"><div class="principle-label" style="color:#185FA5">Wo? \u8594  Dativ</div><div style="font-size:12px;color:#555">Position fixe</div><div style="font-size:11px;color:#888;margin-top:3px">in + dem / der</div></div></div><p class="lesson-note">La pr\'e9position seule ne suffit pas \'97 c\\'est le <strong>sens du verbe</strong> qui d\'e9termine le cas.</p></div>'+gH;\
+\}\
+\
+const EXO=[\
+  \{t:"Die Touristen gehen ___ ___ alte Museum",e:"&#127963;",p:"in",a:"das",c:"ins",xp:"gehen = mouvement \uc0\u8594  Akk \'b7 das Museum (neutre) \u8594  in das / ins",hint:"das Museum \u8594  neutre"\},\
+  \{t:"Das Gem\'e4lde h\'e4ngt ___ ___ Eingangshalle",e:"&#128444;",p:"in",a:"der",c:null,xp:"h\'e4ngen (statique) \uc0\u8594  Dat \'b7 die Eingangshalle (f\'e9m.) \u8594  in der",hint:"die Eingangshalle \u8594  f\'e9minin"\},\
+  \{t:"Ich stelle den Koffer ___ ___ Bett",e:"&#129523;",p:"in",a:"das",c:"ins",xp:"stellen (mouvement) \uc0\u8594  Akk \'b7 das Bett (neutre) \u8594  in das / ins",hint:"das Bett \u8594  neutre"\},\
+  \{t:"Der Koffer steht ___ ___ Bett",e:"&#128717;",p:"in",a:"dem",c:"im",xp:"stehen (statique) \uc0\u8594  Dat \'b7 das Bett (neutre) \u8594  in dem / im",hint:"das Bett \u8594  neutre"\},\
+  \{t:"Wir fahren morgen ___ ___ Schweiz",e:"&#127464;&#127469;",p:"in",a:"die",c:null,xp:"fahren (mouvement) \uc0\u8594  Akk \'b7 die Schweiz (f\'e9m.) \u8594  in die",hint:"die Schweiz \u8594  f\'e9minin (avec article)"\},\
+  \{t:"Sie sitzt schon ___ ___ Konferenzraum",e:"&#128188;",p:"in",a:"dem",c:"im",xp:"sitzen (statique) \uc0\u8594  Dat \'b7 der Konferenzraum (masc.) \u8594  in dem / im",hint:"der Konferenzraum \u8594  masculin"\},\
+  \{t:"Der Kellner bringt das Essen ___ ___ Terrasse",e:"&#127829;",p:"auf",a:"die",c:null,xp:"bringen (mouvement) \uc0\u8594  Akk \'b7 die Terrasse (f\'e9m.) \u8594  auf die",hint:"die Terrasse \u8594  f\'e9minin"\},\
+  \{t:"Die G\'e4ste sitzen ___ ___ Terrasse",e:"&#9728;",p:"auf",a:"der",c:null,xp:"sitzen (statique) \uc0\u8594  Dat \'b7 die Terrasse (f\'e9m.) \u8594  auf der",hint:"die Terrasse \u8594  f\'e9minin"\},\
+  \{t:"Er l\'e4uft schnell ___ ___ Tunnel",e:"&#128647;",p:"durch",a:"den",c:null,xp:"durch = \'e0 travers \uc0\u8594  toujours Akk \'b7 der Tunnel (masc.) \u8594  durch den",hint:"der Tunnel \u8594  masculin"\},\
+  \{t:"Das Auto steht ___ ___ Tunnel",e:"&#128663;",p:"in",a:"dem",c:"im",xp:"stehen (statique) \uc0\u8594  Dat \'b7 der Tunnel (masc.) \u8594  in dem / im",hint:"der Tunnel \u8594  masculin"\},\
+  \{t:"Ich lege die Dokumente ___ ___ Regal",e:"&#128218;",p:"in",a:"das",c:"ins",xp:"legen (mouvement) \uc0\u8594  Akk \'b7 das Regal (neutre) \u8594  in das / ins",hint:"das Regal \u8594  neutre"\},\
+  \{t:"Die Dokumente liegen ___ ___ Regal",e:"&#128196;",p:"in",a:"dem",c:"im",xp:"liegen (statique) \uc0\u8594  Dat \'b7 das Regal (neutre) \u8594  in dem / im",hint:"das Regal \u8594  neutre"\},\
+  \{t:"Der Junge springt ___ ___ kalte Wasser",e:"&#127754;",p:"in",a:"das",c:"ins",xp:"springen (mouvement) \uc0\u8594  Akk \'b7 das Wasser (neutre) \u8594  in das / ins",hint:"das Wasser \u8594  neutre"\},\
+  \{t:"Die Kinder schwimmen ___ ___ Wasser",e:"&#127946;",p:"in",a:"dem",c:"im",xp:"schwimmen (dans l'eau) \uc0\u8594  Dat \'b7 das Wasser \u8594  in dem / im",hint:"das Wasser \u8594  neutre"\},\
+  \{t:"Wir gehen heute Abend ___ ___ Oper",e:"&#127917;",p:"in",a:"die",c:null,xp:"gehen (mouvement) \uc0\u8594  Akk \'b7 die Oper (f\'e9m.) \u8594  in die",hint:"die Oper \u8594  f\'e9minin"\},\
+  \{t:"Sie wartet ___ ___ Ausgang",e:"&#128682;",p:"an",a:"dem",c:"am",xp:"warten an (position) \uc0\u8594  Dat \'b7 der Ausgang (masc.) \u8594  an dem / am",hint:"der Ausgang \u8594  masculin"\},\
+  \{t:"Der Vogel fliegt ___ ___ Baum",e:"&#127795;",p:"auf",a:"den",c:null,xp:"fliegen auf = se poser (mouvement) \uc0\u8594  Akk \'b7 der Baum (masc.) \u8594  auf den",hint:"der Baum \u8594  masculin"\},\
+  \{t:"Die Katze sitzt ___ ___ Baum",e:"&#128568;",p:"auf",a:"dem",c:null,xp:"sitzen (statique) \uc0\u8594  Dat \'b7 der Baum (masc.) \u8594  auf dem",hint:"der Baum \u8594  masculin"\},\
+  \{t:"Ich h\'e4nge das Poster ___ ___ Wand",e:"&#128444;",p:"an",a:"die",c:null,xp:"h\'e4ngen transitif (action) \uc0\u8594  Akk \'b7 die Wand (f\'e9m.) \u8594  an die",hint:"die Wand \u8594  f\'e9minin"\},\
+  \{t:"Das Poster h\'e4ngt ___ ___ Wand",e:"&#129521;",p:"an",a:"der",c:null,xp:"h\'e4ngen intransitif (statique) \uc0\u8594  Dat \'b7 die Wand (f\'e9m.) \u8594  an der",hint:"die Wand \u8594  f\'e9minin"\},\
+  \{t:"Er f\'e4hrt jeden Morgen ___ ___ Arbeit",e:"&#128690;",p:"zu",a:"der",c:"zur",xp:"zu = aller vers \uc0\u8594  toujours Dat \'b7 die Arbeit (f\'e9m.) \u8594  zu der / zur",hint:"die Arbeit \u8594  f\'e9minin"\},\
+  \{t:"Wir sind gerade ___ ___ Arbeit",e:"&#128187;",p:"bei",a:"der",c:null,xp:"bei = \'eatre quelque part \uc0\u8594  Dat \'b7 die Arbeit (f\'e9m.) \u8594  bei der",hint:"die Arbeit \u8594  f\'e9minin"\},\
+  \{t:"Das Flugzeug fliegt ___ ___ Atlantik",e:"&#9992;",p:"\'fcber",a:"den",c:null,xp:"\'fcber = traverser \uc0\u8594  Akk \'b7 der Atlantik (masc.) \u8594  \'fcber den",hint:"der Atlantik \u8594  masculin"\},\
+  \{t:"Die Insel liegt mitten ___ ___ Atlantik",e:"&#127965;",p:"in",a:"dem",c:"im",xp:"liegen (statique) \uc0\u8594  Dat \'b7 der Atlantik (masc.) \u8594  in dem / im",hint:"der Atlantik \u8594  masculin"\},\
+  \{t:"Sie setzt sich ___ ___ bequemen Sessel",e:"&#129681;",p:"auf",a:"den",c:null,xp:"sich setzen = s'asseoir (mouvement) \uc0\u8594  Akk \'b7 der Sessel (masc.) \u8594  auf den",hint:"der Sessel \u8594  masculin"\}\
+];\
+let states=EXO.map(()=>(\{done:false,ok:false\}));\
+function norm(s)\{return s.toLowerCase().trim();\}\
+function checkExo(i)\{\
+  const pv=document.getElementById('p'+i).value,av=document.getElementById('a'+i).value;\
+  const ex=EXO[i];const p=norm(pv),a=norm(av);\
+  let ok=false;\
+  if(p===ex.p&&a===ex.a)ok=true;\
+  if(ex.c&&p===norm(ex.c)&&a==='')ok=true;\
+  if(ex.c&&p===ex.p&&a===norm(ex.c))ok=true;\
+  states[i]=\{done:true,ok\};\
+  const card=document.getElementById('card'+i),fb=document.getElementById('fb'+i),btn=document.getElementById('btn'+i);\
+  card.classList.remove('correct','incorrect');card.classList.add(ok?'correct':'incorrect');\
+  ['p','a'].forEach(f=>\{const inp=document.getElementById(f+i);inp.classList.remove('ok','ko');inp.classList.add(ok?'ok':'ko');\});\
+  if(ok)\{fb.className='exo-feedback ok';fb.style.display='block';fb.innerHTML='&#10003; Correct ! &ensp;'+ex.xp;btn.disabled=true;btn.textContent='\uc0\u10003 ';\}\
+  else\{const ct=ex.c?' / <strong>'+ex.c+'</strong>':'';fb.className='exo-feedback ko';fb.style.display='block';fb.innerHTML='&#10007; Correct : <strong>'+ex.p+'</strong> + <strong>'+ex.a+'</strong>'+ct+'<br><small>'+ex.xp+'</small>';\}\
+  updateProg();\
+\}\
+function toggleHint(i)\{const h=document.getElementById('hint'+i);h.style.display=h.style.display==='none'?'block':'none';\}\
+function updateProg()\{const n=states.filter(s=>s.ok).length;document.getElementById('prog-fill').style.width=(n/EXO.length*100)+'%';document.getElementById('prog-label').textContent=n+' / '+EXO.length+' corrects';\}\
+function resetExo()\{states=EXO.map(()=>(\{done:false,ok:false\}));renderExo();\}\
+function renderExo()\{\
+  const root=document.getElementById('exo-root');updateProg();\
+  root.innerHTML=EXO.map((ex,i)=>\{const parts=ex.t.split('___ ___');return'<div class="exo-card" id="card'+i+'"><div class="exo-sentence"><span class="exo-num">'+(i+1)+'.</span><span>'+parts[0].trim()+'</span><input class="exo-input" id="p'+i+'" type="text" placeholder="Pr\'e4p." autocomplete="off" autocorrect="off" spellcheck="false"><input class="exo-input" id="a'+i+'" type="text" placeholder="Artikel" autocomplete="off" autocorrect="off" spellcheck="false"><span>'+(parts[1]?parts[1].trim():'')+' '+ex.e+'</span><button class="exo-check" id="btn'+i+'" onclick="checkExo('+i+')">V\'e9rifier</button><button class="exo-hint-btn" onclick="toggleHint('+i+')">&#128161;</button></div><div class="exo-hint-box" id="hint'+i+'">'+ex.hint+'</div><div class="exo-feedback" id="fb'+i+'"></div></div>';\}).join('');\
+  EXO.forEach((_,i)=>\{['p','a'].forEach(f=>\{document.getElementById(f+i).addEventListener('keydown',e=>\{if(e.key==='Enter')checkExo(i);\});\});\});\
+\}\
+\
+renderDiagram();renderLesson();renderExo();\
+</script>\
+</body>\
+</html>}
