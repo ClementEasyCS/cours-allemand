@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Récap globale · Grammaire allemande B2–C1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --bg: #f2f1ed;
+    --bg2: #e9e7e0;
+    --card: #ffffff;
+    --card2: #f6f5f1;
+    --border: #ddd9cf;
+    --text: #2b2b2b;
+    --muted: #777264;
+
+    --nom: #1f8c5a;   /* Nominatif - vert */
+    --akk: #c64a22;   /* Accusatif - coral */
+    --dat: #1f6fc4;   /* Datif - bleu */
+    --gen: #0c7d68;   /* Génitif - teal */
+
+    --nom-dim: rgba(31,140,90,.12);
+    --akk-dim: rgba(198,74,34,.12);
+    --dat-dim: rgba(31,111,196,.12);
+    --gen-dim: rgba(12,125,104,.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 4rem;
+  }
+
+  /* ---- header ---- */
+  header { text-align: center; padding: 2.6rem 1.5rem 1.2rem; }
+  header .kicker {
+    font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: .7rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.05;
+  }
+  header h1 .nom { color: var(--nom); }
+  header h1 .akk { color: var(--akk); }
+  header h1 .dat { color: var(--dat); }
+  header h1 .gen { color: var(--gen); }
+  header p.sub { color: var(--muted); margin-top: .8rem; font-size: .95rem; }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.2rem; }
+
+  /* ---- sticky search + nav ---- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(242,241,237,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: .7rem 0 .5rem;
+  }
+  .searchbox { max-width: 940px; margin: 0 auto; padding: 0 1.2rem; }
+  .searchbox input {
+    width: 100%; font-family: inherit; font-size: .95rem;
+    padding: .6rem .9rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--text); outline: none;
+  }
+  .searchbox input:focus { border-color: var(--dat); }
+  .search-meta { font-size: .78rem; color: var(--muted); margin: .35rem .4rem 0; min-height: 1.1em; }
+
+  nav.anchors {
+    max-width: 940px; margin: .5rem auto 0; padding: 0 1.2rem;
+    display: flex; gap: .4rem; flex-wrap: wrap;
+  }
+  nav.anchors a {
+    text-decoration: none; font-size: .8rem; font-weight: 600;
+    color: var(--muted); border: 1px solid var(--border);
+    background: var(--card); border-radius: 999px;
+    padding: .3rem .75rem; transition: all .18s;
+  }
+  nav.anchors a:hover { color: var(--text); border-color: #b8b2a4; }
+
+  /* ---- theme cards ---- */
+  main { padding-top: 1.4rem; }
+  .theme {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.4rem 1.4rem 1.5rem;
+    margin-top: 1.5rem; scroll-margin-top: 6rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.05);
+  }
+  .theme-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .theme h2 { font-family: 'Playfair Display', serif; font-size: 1.45rem; }
+  .theme .full-link { font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--dat); white-space: nowrap; }
+  .theme .full-link:hover { text-decoration: underline; }
+  .rule { margin: .55rem 0 1rem; font-size: .98rem; }
+  .rule b { font-weight: 600; }
+
+  /* mini section labels */
+  .mini-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 .4rem; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: .3rem 0 .4rem; font-size: .9rem; }
+  thead th {
+    font-weight: 600; font-size: .78rem; text-align: left;
+    padding: .55rem .6rem; background: var(--bg2);
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: .5rem .6rem; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.rl { background: var(--bg2); font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .c-nom { color: var(--nom); font-weight: 600; }
+  .c-akk { color: var(--akk); font-weight: 600; }
+  .c-dat { color: var(--dat); font-weight: 600; }
+  .c-gen { color: var(--gen); font-weight: 600; }
+
+  /* examples */
+  .ex { margin: .35rem 0; padding: .4rem .6rem; border-left: 3px solid var(--border); background: var(--card2); border-radius: 0 8px 8px 0; }
+  .ex .de { font-weight: 600; font-size: 1rem; }
+  .ex .fr { color: var(--muted); font-size: .85rem; display: block; }
+  .ex .note { color: var(--muted); font-size: .8rem; display: block; font-style: italic; margin-top: .15rem; }
+
+  .tok { padding: .05rem .3rem; border-radius: 5px; font-weight: 600; }
+  .tok.nom { color: var(--nom); background: var(--nom-dim); }
+  .tok.akk { color: var(--akk); background: var(--akk-dim); }
+  .tok.dat { color: var(--dat); background: var(--dat-dim); }
+  .tok.gen { color: var(--gen); background: var(--gen-dim); }
+
+  /* audio btn */
+  .speak {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    border-radius: 6px; padding: 0 .35rem; font-size: .8rem; line-height: 1.4;
+    color: var(--muted); margin-left: .3rem; vertical-align: middle;
+  }
+  .speak:hover { border-color: var(--dat); color: var(--dat); }
+
+  /* trap box */
+  .trap {
+    margin-top: 1rem; border: 1px solid var(--akk);
+    background: var(--akk-dim); border-radius: 10px; padding: .7rem .9rem;
+    font-size: .9rem;
+  }
+  .trap b { color: var(--akk); }
+  .trap .ko { color: var(--akk); }
+  .trap .ok { color: var(--nom); }
+
+  .pills-inline { display: flex; gap: .4rem; flex-wrap: wrap; margin: .2rem 0 .6rem; }
+  .pill-c { font-size: .76rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; }
+  .pill-c.nom { color: var(--nom); background: var(--nom-dim); }
+  .pill-c.akk { color: var(--akk); background: var(--akk-dim); }
+  .pill-c.dat { color: var(--dat); background: var(--dat-dim); }
+  .pill-c.gen { color: var(--gen); background: var(--gen-dim); }
+
+  /* search highlight + dim */
+  mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 .1em; }
+  .theme.dimmed { opacity: .25; }
+
+  /* ---- review / exercises ---- */
+  .review { margin-top: 2.4rem; }
+  .review h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; text-align: center; }
+  .review .sub { text-align: center; color: var(--muted); font-size: .88rem; margin-bottom: .6rem; }
+  .exo-block { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 1.3rem; box-shadow: 0 10px 30px rgba(0,0,0,.05); }
+  .exo { padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .exo:last-child { border-bottom: none; }
+  .exo .tag { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .exo .q-text { font-size: 1.02rem; margin: .2rem 0 .55rem; }
+  .exo .q-text .blank { color: var(--muted); border-bottom: 1px dashed var(--muted); padding: 0 1.3rem; }
+  .exo .fr { color: var(--muted); font-size: .82rem; display: block; margin-top: .15rem; }
+  .opts { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .opt {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg2);
+    border-radius: 8px; padding: .45rem .9rem; font-size: .92rem; font-weight: 600;
+    color: var(--text); transition: all .18s;
+  }
+  .opt:hover { border-color: #b8b2a4; }
+  .opt.correct { background: var(--nom-dim); border-color: var(--nom); color: var(--nom); }
+  .opt.wrong { background: var(--akk-dim); border-color: var(--akk); color: var(--akk); }
+  .feedback { margin-top: .6rem; font-size: .86rem; min-height: 1.2em; }
+  .feedback.ok { color: var(--nom); }
+  .feedback.no { color: var(--akk); }
+  .score { text-align: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; font-weight: 600; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 2.5rem; padding: 0 1.2rem; }
+  footer a { color: var(--dat); }
+
+  @media (max-width: 640px) {
+    .theme { padding: 1.1rem; }
+    thead th, tbody td { padding: .4rem .4rem; font-size: .82rem; }
+    .theme h2 { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Fiche de révision · Niveau B2 → C1</div>
+  <h1>Récap <span class="nom">gram</span><span class="akk">mat</span><span class="dat">ica</span><span class="gen">le</span> de l'allemand</h1>
+  <p class="sub">Toute la matière du repo condensée en un parcours de révision. Cherche un mot-clé, navigue par thème, puis teste-toi en bas.</p>
+</header>
+
+<div class="toolbar">
+  <div class="searchbox">
+    <input id="search" type="text" placeholder="Rechercher : « datif », « nicht », « als », « préposition »…" autocomplete="off">
+    <div class="search-meta" id="searchMeta"></div>
+  </div>
+  <nav class="anchors" id="anchors"></nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ 1. LES 4 CAS ============ -->
+  <section class="theme" id="cas" data-title="Les 4 cas Nominatif Accusatif Datif Génitif déclinaison articles pronoms possessifs Wer Wen Wem Wessen">
+    <div class="theme-head">
+      <h2>1 · Les 4 cas</h2>
+      <a class="full-link" href="../cas_allemand_pivot.html">→ cours complet (tableau pivot)</a>
+    </div>
+    <p class="rule">Le cas d'un mot dépend de sa <b>fonction</b> dans la phrase. Chaque cas a sa question-test : c'est le fil conducteur de toute la méthode.</p>
+    <div class="pills-inline">
+      <span class="pill-c nom">Nominatif · Wer? (sujet)</span>
+      <span class="pill-c akk">Accusatif · Wen/Was? (COD)</span>
+      <span class="pill-c dat">Datif · Wem? (COI)</span>
+      <span class="pill-c gen">Génitif · Wessen? (possession)</span>
+    </div>
+    <div class="mini-label">Article défini selon le cas</div>
+    <table>
+      <thead><tr><th>&nbsp;</th><th>Masculin</th><th>Féminin</th><th>Neutre</th><th>Pluriel</th></tr></thead>
+      <tbody>
+        <tr><td class="rl">Nominatif</td><td class="c-nom">der</td><td class="c-nom">die</td><td class="c-nom">das</td><td class="c-nom">die</td></tr>
+        <tr><td class="rl">Accusatif</td><td class="c-akk">den</td><td class="c-akk">die</td><td class="c-akk">das</td><td class="c-akk">die</td></tr>
+        <tr><td class="rl">Datif</td><td class="c-dat">dem</td><td class="c-dat">der</td><td class="c-dat">dem</td><td class="c-dat">den (+n)</td></tr>
+        <tr><td class="rl">Génitif</td><td class="c-gen">des (+s)</td><td class="c-gen">der</td><td class="c-gen">des (+s)</td><td class="c-gen">der</td></tr>
+      </tbody>
+    </table>
+    <div class="mini-label">Une phrase, les 3 cas en couleur</div>
+    <div class="ex">
+      <span class="de"><span class="tok nom">Der Mann</span> gibt <span class="tok dat">der Frau</span> <span class="tok akk">das Geschenk</span>.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">L'homme donne le cadeau à la femme.</span>
+      <span class="note">Qui donne ? → nominatif · à qui ? → datif (destinataire) · quoi ? → accusatif (COD).</span>
+    </div>
+    <div class="ex">
+      <span class="de"><span class="tok nom">Ich</span> helfe <span class="tok dat">dem Mann</span>.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">J'aide l'homme.</span>
+      <span class="note">helfen exige le datif : der Mann → dem Mann (piège fréquent, ce n'est pas un COD).</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : « formes partagées » — <i>sie</i> = nominatif ET accusatif ; <i>uns / euch</i> = accusatif ET datif. Ne pas conclure trop vite du cas à partir de la forme : c'est la fonction (la question-test) qui tranche.
+    </div>
+  </section>
+
+  <!-- ============ 2. PRÉPOSITIONS ============ -->
+  <section class="theme" id="praep" data-title="Prépositions Akkusativ Dativ Wechselpräpositionen Genitiv durch für gegen ohne um aus bei mit nach seit von zu an auf in wohin wo trotz während wegen">
+    <div class="theme-head">
+      <h2>2 · Prépositions &amp; cas</h2>
+      <a class="full-link" href="../allemand cours.rtf">→ page prépositions (source)</a>
+    </div>
+    <p class="rule">Chaque préposition <b>impose un cas</b>. Trois familles fixes + les <b>Wechselpräpositionen</b> qui changent selon mouvement ou position.</p>
+    <table>
+      <thead><tr><th>Famille</th><th>Prépositions</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td class="rl c-akk">+ Accusatif</td><td>durch, für, gegen, ohne, um</td><td>direction / cible</td></tr>
+        <tr><td class="rl c-dat">+ Datif</td><td>aus, bei, mit, nach, seit, von, zu</td><td>provenance / lieu fixe</td></tr>
+        <tr><td class="rl c-gen">+ Génitif</td><td>trotz, während, wegen, (an)statt, außerhalb</td><td>registre soutenu</td></tr>
+      </tbody>
+    </table>
+    <div class="mini-label">Wechselpräpositionen — an, auf, hinter, in, neben, über, unter, vor, zwischen</div>
+    <div class="ex">
+      <span class="de">Ich gehe <span class="tok akk">in die</span> Schule.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Je vais à l'école. — mouvement → <b>wohin?</b> → accusatif</span>
+    </div>
+    <div class="ex">
+      <span class="de">Ich bin <span class="tok dat">in der</span> Schule.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Je suis à l'école. — position → <b>wo?</b> → datif</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : avec une Wechselpräposition, demande-toi <span class="c-akk">wohin?</span> (déplacement → accusatif) ou <span class="c-dat">wo?</span> (lieu stable → datif). Le verbe aide : <i>stellen/legen/setzen</i> (action) → Akk ; <i>stehen/liegen/sitzen</i> (état) → Dat.
+    </div>
+  </section>
+
+  <!-- ============ 3. ORDRE DES MOTS ============ -->
+  <section class="theme" id="wortstellung" data-title="Ordre des mots word order verbe position 2 V2 Time Manner Place TMP subordonnée verbe à la fin inversion question modal infinitif">
+    <div class="theme-head">
+      <h2>3 · Ordre des mots</h2>
+    </div>
+    <p class="rule">Règle reine des principales : le <b>verbe conjugué est toujours en position 2</b> (pas forcément 2ᵉ mot). En subordonnée, il part <b>à la fin</b>.</p>
+    <div class="mini-label">Les schémas de base</div>
+    <table>
+      <thead><tr><th>Type</th><th>Schéma</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td class="rl">Déclarative</td><td>S – V – …</td><td>Ich esse Pizza.</td></tr>
+        <tr><td class="rl">Élément en tête</td><td>X – V – S – …</td><td>Heute esse ich Pizza.</td></tr>
+        <tr><td class="rl">Compléments</td><td>Temps – Manière – Lieu</td><td>Ich fahre morgen mit dem Bus nach Berlin.</td></tr>
+        <tr><td class="rl">Question oui/non</td><td>V – S – …</td><td>Kommst du morgen?</td></tr>
+        <tr><td class="rl">Modal + infinitif</td><td>V₂ … inf. (fin)</td><td>Ich will heute Pizza essen.</td></tr>
+        <tr><td class="rl">Subordonnée</td><td>… verbe à la FIN</td><td>…, weil ich krank bin.</td></tr>
+      </tbody>
+    </table>
+    <div class="ex">
+      <span class="de">Heute esse ich Pizza.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Aujourd'hui, je mange une pizza. — « Heute » prend la position 1, le verbe reste en 2, le sujet passe après.</span>
+    </div>
+    <div class="ex">
+      <span class="de">Ich bleibe zu Hause, weil ich krank bin.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Je reste à la maison parce que je suis malade. — « bin » rejeté en fin de subordonnée.</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : <span class="ko">❌ Heute ich esse Pizza.</span> Après un élément en tête, on <b>inverse</b> sujet/verbe. <span class="ok">✅ Heute esse ich Pizza.</span> Le verbe ne quitte jamais la position 2 en principale.
+    </div>
+  </section>
+
+  <!-- ============ 4. CONNECTEURS ============ -->
+  <section class="theme" id="konnektoren" data-title="Connecteurs Konjunktionen und aber oder denn weil dass wenn obwohl deshalb trotzdem coordination subordination adverbe connecteur inversion">
+    <div class="theme-head">
+      <h2>4 · Connecteurs (Konjunktionen)</h2>
+    </div>
+    <p class="rule">Le connecteur décide de la <b>position du verbe</b>. Trois types à ne pas confondre.</p>
+    <table>
+      <thead><tr><th>Type</th><th>Exemples</th><th>Effet sur le verbe</th></tr></thead>
+      <tbody>
+        <tr><td class="rl c-nom">Coordination</td><td>und, aber, oder, denn</td><td>aucun — verbe reste en <b>V2</b></td></tr>
+        <tr><td class="rl c-akk">Subordination</td><td>weil, dass, wenn, obwohl, bevor, nachdem</td><td>verbe rejeté <b>à la fin</b></td></tr>
+        <tr><td class="rl c-dat">Adverbe connecteur</td><td>deshalb, trotzdem, dann, danach</td><td>verbe en V2 mais <b>inversion</b> sujet/verbe</td></tr>
+      </tbody>
+    </table>
+    <div class="ex">
+      <span class="de">Ich bleibe zu Hause, <span class="tok akk">weil</span> ich krank bin.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">subordination → « bin » à la fin.</span>
+    </div>
+    <div class="ex">
+      <span class="de">Es regnet. <span class="tok dat">Trotzdem</span> gehe ich raus.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">adverbe connecteur → verbe en 2, sujet après : « gehe ich ».</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : <i>denn</i> (coordination, V2) et <i>weil</i> (subordination, verbe fin) traduisent tous deux « parce que », mais l'ordre des mots diffère. <span class="ko">❌ …, weil ich bin krank.</span> → <span class="ok">✅ …, weil ich krank bin.</span>
+    </div>
+  </section>
+
+  <!-- ============ 5. GENRE DES NOMS ============ -->
+  <section class="theme" id="nomen" data-title="Genre des noms der die das masculin féminin neutre terminaisons -er -en -el -ung -heit -keit -ion -in noms composés Kopfwort">
+    <div class="theme-head">
+      <h2>5 · Genre des noms</h2>
+    </div>
+    <p class="rule">Le genre n'est pas aléatoire : les <b>terminaisons</b> donnent une règle fiable dans la majorité des cas.</p>
+    <table>
+      <thead><tr><th>Terminaison</th><th>Genre</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td class="rl">-er, -en, -el</td><td class="c-nom">der (masc.)</td><td>der Computer, der Garten, der Apfel</td></tr>
+        <tr><td class="rl">-ung, -heit, -keit, -schaft</td><td class="c-akk">die (fém.)</td><td>die Zeitung, die Freiheit, die Gesellschaft</td></tr>
+        <tr><td class="rl">-ion, -in</td><td class="c-akk">die (fém.)</td><td>die Nation, die Lehrerin</td></tr>
+      </tbody>
+    </table>
+    <div class="trap">
+      <b>Règle d'or des noms composés</b> : c'est le <b>dernier mot</b> (Kopfwort) qui décide du genre et du pluriel. <i>die Sonne + die Brille → <span class="c-akk">die</span> Sonnenbrille</i> · <i>der Flug + das Zeug → <span class="c-nom">das</span> Flugzeug</i>.<br>
+      Faux ami : <i>das Handy</i> (neutre) = le téléphone portable, pas « handy ».
+    </div>
+  </section>
+
+  <!-- ============ 6. PRONOMS & DA-/WO-WÖRTER ============ -->
+  <section class="theme" id="pronomen" data-title="Pronoms possessifs mein dein sein ihr unser euer relatifs der die das den dem denen Pronominaladverbien da wo darauf worauf damit womit liaison r">
+    <div class="theme-head">
+      <h2>6 · Pronoms &amp; da-/wo-Wörter</h2>
+      <a class="full-link" href="../pronominaladverbien.md">→ fiche da-/wo-Komposita</a>
+    </div>
+    <p class="rule">Possessifs (<i>mein-, dein-, sein-, ihr-, unser-, euer-</i>) et relatifs (<i>der/die/das/den/dem/denen</i>) se <b>déclinent selon le cas</b>. Pour remplacer une <b>chose</b> après un verbe à préposition, on forme un Pronominaladverb.</p>
+    <div class="mini-label">Pronominaladverbien : chose → da(r)+prép · question → wo(r)+prép</div>
+    <table>
+      <thead><tr><th>Préposition</th><th>da-Komposita</th><th>wo-Komposita</th></tr></thead>
+      <tbody>
+        <tr><td class="rl">auf</td><td>darauf</td><td>worauf</td></tr>
+        <tr><td class="rl">über</td><td>darüber</td><td>worüber</td></tr>
+        <tr><td class="rl">mit</td><td>damit</td><td>womit</td></tr>
+        <tr><td class="rl">an</td><td>daran</td><td>woran</td></tr>
+      </tbody>
+    </table>
+    <div class="ex">
+      <span class="de">Ich denke oft <b>daran</b>.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">J'y pense souvent (à une chose). — denken an → daran</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : on insère un <b>-r-</b> si la préposition commence par une voyelle (da + auf → da<b>r</b>auf). Et surtout : pour une <b>personne</b>, on garde préposition + pronom — <span class="ko">❌ Ich warte darauf</span> (personne) → <span class="ok">✅ Ich warte auf ihn</span>.
+    </div>
+  </section>
+
+  <!-- ============ 7. NÉGATION ============ -->
+  <section class="theme" id="negation" data-title="Négation nicht kein keine keinen place de nicht nicht nur sondern auch gar nicht noch nicht nicht mehr">
+    <div class="theme-head">
+      <h2>7 · Négation : nicht vs kein</h2>
+      <a class="full-link" href="../negation-nicht-kein.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Question-clé : un <b>article indéfini (ein)</b> ou un <b>possessif</b> serait-il possible dans la phrase affirmative ? Oui → <b>kein</b> (se décline comme ein). Non → <b>nicht</b>.</p>
+    <div class="ex">
+      <span class="de">Ich habe <b>kein</b> Auto.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Je n'ai pas de voiture. — « ein Auto » à l'affirmatif → kein</span>
+    </div>
+    <div class="ex">
+      <span class="de">Er kommt heute <b>nicht</b>.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Il ne vient pas aujourd'hui. — nie tout le prédicat → nicht en fin.</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : <span class="ko">❌ Ich habe nicht ein Auto.</span> Si <i>ein/eine</i> tient dans la version positive, on nie avec <span class="ok">✅ kein/keine</span>. Mémo : <b>« kein remplace ein »</b>. Bonus : <i>nicht nur … sondern auch</i> = non seulement… mais aussi.
+    </div>
+  </section>
+
+  <!-- ============ 8. PLUSQUAMPERFEKT ============ -->
+  <section class="theme" id="plusquam" data-title="Plusquamperfekt plus-que-parfait hatte war Partizip II nachdem bevor als antériorité passé dans le passé">
+    <div class="theme-head">
+      <h2>8 · Plusquamperfekt</h2>
+      <a class="full-link" href="../plusquamperfekt.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Le « passé dans le passé » : action accomplie <b>avant</b> une autre action passée. Formation : <b>hatte / war</b> (Präteritum) + <b>Partizip II</b>.</p>
+    <div class="ex">
+      <span class="de">Als ich ankam, <b>hatte</b> er schon <b>gegessen</b>.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Quand je suis arrivé, il avait déjà mangé.</span>
+    </div>
+    <div class="ex">
+      <span class="de">Nachdem sie die Prüfung bestanden <b>hatte</b>, feierten sie.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Après qu'elle eut réussi l'examen, ils fêtèrent ça.</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : avec <i>nachdem</i>, la substitution courante du français est interdite. Règle d'or : subordonnée avec <i>nachdem</i> = <b>Plusquamperfekt</b>, principale = Perfekt/Präteritum. Mouvement/changement d'état → <i>war</i>, sinon <i>hatte</i>.
+    </div>
+  </section>
+
+  <!-- ============ 9. ALS / WENN ============ -->
+  <section class="theme" id="alswenn" data-title="als wenn quand chaque fois que passé unique répété présent futur temporelle">
+    <div class="theme-head">
+      <h2>9 · als vs wenn</h2>
+      <a class="full-link" href="../als-vs-wenn.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Le français « quand » couvre tout ; l'allemand choisit selon <b>temps</b> et <b>fréquence</b>. Mémo court : <b>als = passé + unique · wenn = tout le reste</b>.</p>
+    <div class="ex">
+      <span class="de"><b>Als</b> ich ein Kind war, wohnte ich in Lyon.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Quand j'étais enfant… — passé, période unique → als</span>
+    </div>
+    <div class="ex">
+      <span class="de"><b>Wenn</b> du ankommst, ruf mich an.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Quand tu arrives, appelle-moi. — futur/hypothèse → wenn</span>
+    </div>
+    <div class="trap">
+      <b>Astuce franco</b> : si tu peux remplacer « quand » par <b>« chaque fois que »</b> → c'est <i>wenn</i>. Sinon (événement unique au passé) → <i>als</i>. Attention au passé <b>répété</b> : <i>Immer wenn ich meine Oma besuchte…</i> → wenn malgré le passé.
+    </div>
+  </section>
+
+  <!-- ============ 10. JE … DESTO ============ -->
+  <section class="theme" id="jedesto" data-title="je desto umso corrélation comparatif plus plus subordonnée principale V2 verbe">
+    <div class="theme-head">
+      <h2>10 · je … desto / umso</h2>
+      <a class="full-link" href="../je-desto-umso.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Corrélation « plus X, plus Y ». <b>je</b> + comparatif ouvre une <b>subordonnée</b> (verbe à la fin) ; <b>desto/umso</b> + comparatif ouvre la <b>principale</b> (verbe en V2). <i>desto</i> et <i>umso</i> sont interchangeables.</p>
+    <div class="ex">
+      <span class="de"><b>Je</b> mehr man liest, <b>desto</b> besser schreibt man.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Plus on lit, mieux on écrit.</span>
+    </div>
+    <div class="trap">
+      <b>Piège franco</b> : les deux propositions n'ont PAS le même ordre. <span class="ko">❌ …, desto mehr man erreicht.</span> → <span class="ok">✅ …, desto mehr erreicht man.</span> (V2 après desto). Mémo : <b>JE → fin · DESTO → V2</b>.
+    </div>
+  </section>
+
+  <!-- ============ 11. KONJUNKTIV I ============ -->
+  <section class="theme" id="konjunktiv" data-title="Konjunktiv I discours indirect indirekte Rede sei habe komme könne presse rapporter würde">
+    <div class="theme-head">
+      <h2>11 · Konjunktiv I (discours indirect)</h2>
+      <a class="full-link" href="../konjunktiv-I-indirekte-rede.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Mode du <b>discours rapporté</b> : on rapporte des propos <b>sans se prononcer</b> sur leur véracité. Si la forme = l'indicatif, on bascule au Konjunktiv II (ou <i>würde + inf.</i>).</p>
+    <div class="ex">
+      <span class="de">Der Minister sagt, die Lage <b>sei</b> stabil.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Le ministre dit que la situation est stable. — sei = Konj. I de sein</span>
+    </div>
+    <div class="ex">
+      <span class="de">Er behauptet, er <b>könne</b> das Problem lösen.</span>
+      <button class="speak">🔊</button>
+      <span class="fr">Il prétend pouvoir résoudre le problème.</span>
+    </div>
+    <div class="trap">
+      <b>Mémo presse</b> : un verbe à la 3ᵉ personne avec un <b>-e</b> final inhabituel (<i>er komme, er habe, er sage, er sei</i>) signale toujours du Konjunktiv I → de l'info rapportée. Pas besoin de <i>dass</i> : <i>Er sagt, er komme.</i>
+    </div>
+  </section>
+
+  <!-- ============ 12. MODALPARTIKELN ============ -->
+  <section class="theme" id="partikeln" data-title="Modalpartikeln particules modales doch mal ja wohl denn eigentlich ton oral nuance">
+    <div class="theme-head">
+      <h2>12 · Modalpartikeln</h2>
+      <a class="full-link" href="../modalpartikeln.md">→ fiche complète</a>
+    </div>
+    <p class="rule">Petits mots invariables qui <b>colorent le ton</b> (doute, reproche, surprise, demande douce) sans changer le sens. Sans équivalent direct en français — un marqueur clé du naturel B2→C1.</p>
+    <table>
+      <thead><tr><th>Particule</th><th>Nuance</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td class="rl">doch</td><td>reproche doux / « mais si »</td><td>Das weißt du doch!</td></tr>
+        <tr><td class="rl">mal</td><td>adoucit un ordre</td><td>Komm mal her!</td></tr>
+        <tr><td class="rl">denn</td><td>question curieuse, non brusque</td><td>Was machst du denn hier?</td></tr>
+        <tr><td class="rl">wohl</td><td>supposition</td><td>Er ist wohl krank.</td></tr>
+      </tbody>
+    </table>
+    <div class="trap">
+      <b>Piège franco</b> : les francophones les <b>omettent</b>, ce qui rend l'allemand correct mais froid/robotique. <i>Komm her!</i> sonne autoritaire ; <i>Komm mal her!</i> est une invitation naturelle.
+    </div>
+  </section>
+
+  <!-- ============ RÉVISER ============ -->
+  <section class="review" id="reviser">
+    <h2>Mode « réviser » 🎯</h2>
+    <p class="sub">QCM transverses tirés de tous les thèmes. Correction immédiate et expliquée.</p>
+    <div class="exo-block" id="exos"></div>
+    <div class="score" id="score">Score : 0 / 0</div>
+  </section>
+
+  <footer>
+    <p>Cours synthétisés : les 4 cas · prépositions · ordre des mots · connecteurs · genre des noms · pronoms &amp; da-/wo-Wörter · négation · Plusquamperfekt · als/wenn · je…desto · Konjunktiv I · Modalpartikeln.</p>
+    <p style="margin-top:.4rem;">Non intégrés faute de lecture OCR : le contenu des images <i>.jpg/.jpeg</i> (artikel, word order, questions) — il recoupe les thèmes ci-dessus.</p>
+  </footer>
+
+</main>
+
+<script>
+/* ---------- AUDIO (Web Speech API) ---------- */
+let deVoice = null;
+function _loadDeVoice() {
+  const voices = speechSynthesis.getVoices();
+  deVoice = voices.find(v => v.lang === 'de-DE') || voices.find(v => v.lang.startsWith('de')) || null;
+}
+if ('speechSynthesis' in window) {
+  _loadDeVoice();
+  if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = _loadDeVoice;
+}
+function speakThis(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  if (deVoice) u.voice = deVoice;
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+document.querySelectorAll('.speak').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ex = btn.closest('.ex');
+    const de = ex && ex.querySelector('.de');
+    if (de) speakThis(de.textContent.trim());
+  });
+});
+
+/* ---------- NAV ANCHORS (auto-generated) ---------- */
+const navBox = document.getElementById('anchors');
+document.querySelectorAll('section.theme').forEach(sec => {
+  const h2 = sec.querySelector('h2');
+  if (!h2) return;
+  const a = document.createElement('a');
+  a.href = '#' + sec.id;
+  a.textContent = h2.textContent.replace(/^\d+\s·\s/, '');
+  navBox.appendChild(a);
+});
+
+/* ---------- SEARCH (filter + highlight) ---------- */
+const searchInput = document.getElementById('search');
+const searchMeta = document.getElementById('searchMeta');
+const themes = [...document.querySelectorAll('section.theme')];
+
+function clearMarks(root) {
+  root.querySelectorAll('mark').forEach(m => {
+    const parent = m.parentNode;
+    parent.replaceChild(document.createTextNode(m.textContent), m);
+    parent.normalize();
+  });
+}
+function highlight(root, term) {
+  const rx = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentNode;
+      if (p && (p.classList.contains('speak') || p.tagName === 'MARK')) return NodeFilter.FILTER_REJECT;
+      return rx.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const targets = [];
+  while (walker.nextNode()) targets.push(walker.currentNode);
+  targets.forEach(node => {
+    const span = document.createElement('span');
+    span.innerHTML = node.nodeValue.replace(rx, '<mark>$1</mark>');
+    node.parentNode.replaceChild(span, node);
+    while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+    span.parentNode.removeChild(span);
+  });
+}
+
+searchInput.addEventListener('input', () => {
+  const term = searchInput.value.trim();
+  themes.forEach(clearMarks);
+  if (!term) {
+    themes.forEach(t => t.classList.remove('dimmed'));
+    searchMeta.textContent = '';
+    return;
+  }
+  const low = term.toLowerCase();
+  let hits = 0;
+  themes.forEach(t => {
+    const hay = (t.textContent + ' ' + (t.dataset.title || '')).toLowerCase();
+    const match = hay.includes(low);
+    t.classList.toggle('dimmed', !match);
+    if (match) { hits++; highlight(t, term); }
+  });
+  searchMeta.textContent = hits ? hits + ' thème(s) correspondent à « ' + term + ' »' : 'Aucun thème pour « ' + term + ' »';
+});
+
+/* ---------- REVIEW QCM ---------- */
+const EXOS = [
+  { tag: 'Cas', q: 'Ich helfe ___ Mann.', fr: "J'aide l'homme.", opts: ['den', 'dem', 'der'], a: 'dem',
+    why: "helfen exige le datif : der Mann → dem Mann. Ce n'est pas un COD malgré le français." },
+  { tag: 'Prépositions', q: 'Ich gehe ___ Schule.', fr: "Je vais à l'école (mouvement).", opts: ['in der', 'in die', 'in den'], a: 'in die',
+    why: "Wechselpräposition + mouvement (wohin?) → accusatif : in die Schule." },
+  { tag: 'Ordre des mots', q: 'Heute ___ ich Pizza.', fr: "Aujourd'hui, je mange une pizza.", opts: ['esse', 'ich esse', 'essen'], a: 'esse',
+    why: "Élément en tête → inversion : le verbe reste en position 2, le sujet passe après." },
+  { tag: 'Connecteurs', q: 'Ich bleibe zu Hause, weil ich krank ___.', fr: "… parce que je suis malade.", opts: ['bin', 'ist', 'sein'], a: 'bin',
+    why: "weil = subordination → verbe conjugué rejeté à la fin : … krank bin." },
+  { tag: 'Négation', q: 'Ich habe ___ Auto.', fr: "Je n'ai pas de voiture.", opts: ['nicht', 'kein', 'keine'], a: 'kein',
+    why: "« ein Auto » à l'affirmatif → on nie avec kein. Auto = neutre → kein (Akk = nom.)." },
+  { tag: 'als / wenn', q: '___ ich ein Kind war, wohnte ich in Lyon.', fr: "Quand j'étais enfant…", opts: ['Wenn', 'Als', 'Wann'], a: 'Als',
+    why: "Passé + période unique (l'enfance) → als. Impossible de dire « chaque fois que »." },
+  { tag: 'je…desto', q: 'Je mehr man liest, desto besser ___ man.', fr: "Plus on lit, mieux on écrit.", opts: ['man schreibt', 'schreibt', 'schreiben'], a: 'schreibt',
+    why: "Après desto, la principale est en V2 : desto besser schreibt man." },
+  { tag: 'Konjunktiv I', q: 'Der Minister sagt, die Lage ___ stabil.', fr: "… que la situation est stable.", opts: ['ist', 'sei', 'wäre'], a: 'sei',
+    why: "Discours indirect → Konjunktiv I de sein : sei (forme distincte de l'indicatif)." },
+  { tag: 'Pronominaladverbien', q: 'Ich denke oft ___ (an meinen Urlaub).', fr: "J'y pense souvent (une chose).", opts: ['an ihn', 'daran', 'darauf'], a: 'daran',
+    why: "denken an + chose → da(r)+an = daran. Le -r- s'insère car « an » commence par une voyelle." },
+  { tag: 'Genre des noms', q: 'Sonne + Brille → ___ Sonnenbrille.', fr: "Le dernier mot décide.", opts: ['der', 'die', 'das'], a: 'die',
+    why: "Nom composé : le Kopfwort (Brille, féminin) impose le genre → die Sonnenbrille." },
+];
+
+const exoBox = document.getElementById('exos');
+const scoreEl = document.getElementById('score');
+let done = 0, correct = 0;
+
+EXOS.forEach(ex => {
+  const div = document.createElement('div');
+  div.className = 'exo';
+  const qhtml = ex.q.replace('___', '<span class="blank"></span>');
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  tag.textContent = ex.tag;
+  div.appendChild(tag);
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = qhtml + '<span class="fr">' + ex.fr + '</span>';
+  div.appendChild(qt);
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  let answered = false;
+  ex.opts.forEach(o => {
+    const b = document.createElement('div');
+    b.className = 'opt';
+    b.textContent = o;
+    b.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      done++;
+      if (o === ex.a) {
+        b.classList.add('correct');
+        fb.className = 'feedback ok';
+        fb.textContent = '✓ ' + ex.why;
+        correct++;
+      } else {
+        b.classList.add('wrong');
+        fb.className = 'feedback no';
+        fb.textContent = '✗ Réponse : ' + ex.a + ' — ' + ex.why;
+        [...opts.children].forEach(c => { if (c.textContent === ex.a) c.classList.add('correct'); });
+      }
+      scoreEl.textContent = 'Score : ' + correct + ' / ' + done;
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);
+  div.appendChild(fb);
+  exoBox.appendChild(div);
+});
+</script>
+</body>
+</html>
