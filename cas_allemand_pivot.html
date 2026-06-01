@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les 4 cas allemands · Tableau pivot</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --bg: #f2f1ed;
+    --bg2: #e9e7e0;
+    --card: #ffffff;
+    --card2: #f6f5f1;
+    --border: #ddd9cf;
+    --text: #2b2b2b;
+    --muted: #777264;
+
+    --nom: #1f8c5a;   /* Nominatif - vert */
+    --akk: #c64a22;   /* Accusatif - coral */
+    --dat: #1f6fc4;   /* Datif - bleu */
+    --gen: #0c7d68;   /* Génitif - teal */
+
+    --nom-dim: rgba(31,140,90,.12);
+    --akk-dim: rgba(198,74,34,.12);
+    --dat-dim: rgba(31,111,196,.12);
+    --gen-dim: rgba(12,125,104,.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 4rem;
+  }
+
+  header, main { position: relative; z-index: 1; }
+
+  header {
+    text-align: center;
+    padding: 2.6rem 1.5rem 1.6rem;
+  }
+  header .kicker {
+    font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: .7rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.05;
+  }
+  header h1 .nom { color: var(--nom); }
+  header h1 .akk { color: var(--akk); }
+  header h1 .dat { color: var(--dat); }
+  header h1 .gen { color: var(--gen); }
+  header p.sub { color: var(--muted); margin-top: .8rem; font-size: .95rem; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.2rem; }
+
+  /* ---- Case selector pills ---- */
+  .selector {
+    display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center;
+    margin: 1.4rem 0 1rem;
+  }
+  .pill {
+    cursor: pointer; user-select: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 999px;
+    padding: .55rem 1.1rem;
+    font-size: .9rem; font-weight: 600;
+    color: var(--muted);
+    transition: all .22s ease;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .pill[data-c="nom"] .dot { background: var(--nom); }
+  .pill[data-c="akk"] .dot { background: var(--akk); }
+  .pill[data-c="dat"] .dot { background: var(--dat); }
+  .pill[data-c="gen"] .dot { background: var(--gen); }
+  .pill[data-c="all"] .dot { background: linear-gradient(90deg,var(--nom),var(--akk),var(--dat),var(--gen)); }
+
+  .pill.active[data-c="nom"] { color: var(--nom); border-color: var(--nom); background: var(--nom-dim); }
+  .pill.active[data-c="akk"] { color: var(--akk); border-color: var(--akk); background: var(--akk-dim); }
+  .pill.active[data-c="dat"] { color: var(--dat); border-color: var(--dat); background: var(--dat-dim); }
+  .pill.active[data-c="gen"] { color: var(--gen); border-color: var(--gen); background: var(--gen-dim); }
+  .pill.active[data-c="all"] { color: var(--text); border-color: #b8b2a4; background: var(--card2); }
+
+  .question-hint {
+    text-align: center; color: var(--muted); font-size: .85rem;
+    margin-bottom: 1.4rem; min-height: 1.2em;
+  }
+  .question-hint b { color: var(--text); font-weight: 600; }
+
+  /* ---- Pivot table ---- */
+  .pivot {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.07);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600; font-size: .8rem;
+    letter-spacing: .04em;
+    padding: .85rem .7rem;
+    text-align: left;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th.case-col { text-align: center; transition: all .22s; cursor: pointer; }
+  thead th .case-name { display:block; font-weight:700; font-size:.86rem; }
+  thead th .case-q { display:block; font-size:.68rem; color: var(--muted); font-weight:400; margin-top:2px; }
+
+  thead th[data-c="nom"] .case-name { color: var(--nom); }
+  thead th[data-c="akk"] .case-name { color: var(--akk); }
+  thead th[data-c="dat"] .case-name { color: var(--dat); }
+  thead th[data-c="gen"] .case-name { color: var(--gen); }
+
+  tbody td {
+    padding: .7rem;
+    border-bottom: 1px solid rgba(35,42,77,.5);
+    font-size: .95rem;
+    transition: all .22s ease;
+    text-align: center;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td.row-label {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--bg2);
+    white-space: nowrap;
+  }
+  tbody td.row-label .en { display:block; font-size:.68rem; color:#9a937f; font-weight:400; }
+
+  td .form { font-weight: 600; font-size: 1.02rem; }
+  td.col-nom .form { color: var(--nom); }
+  td.col-akk .form { color: var(--akk); }
+  td.col-dat .form { color: var(--dat); }
+  td.col-gen .form { color: var(--gen); }
+  td .same { color: var(--muted); font-size:.72rem; display:block; margin-top:1px; }
+
+  /* dimming on filter */
+  .pivot.filtered td:not(.row-label):not(.on),
+  .pivot.filtered th.case-col:not(.on) { opacity: .28; }
+  .pivot.filtered td.on { background: rgba(0,0,0,.025); }
+
+  .group-head td {
+    background: linear-gradient(90deg, var(--card2), var(--card));
+    font-family: 'Playfair Display', serif;
+    text-align: left; color: var(--text);
+    font-size: .92rem; padding: .6rem .8rem;
+    letter-spacing: .02em;
+  }
+
+  /* ---- Memory / cheat blocks ---- */
+  .cheats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 1rem; margin-top: 1.6rem; }
+  .cheat {
+    background: var(--card); border: 1px solid var(--border);
+    border-left-width: 4px; border-radius: 12px; padding: 1rem 1.1rem;
+  }
+  .cheat.nom { border-left-color: var(--nom); }
+  .cheat.akk { border-left-color: var(--akk); }
+  .cheat.dat { border-left-color: var(--dat); }
+  .cheat.gen { border-left-color: var(--gen); }
+  .cheat h3 { font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:.35rem; }
+  .cheat.nom h3 { color: var(--nom); }
+  .cheat.akk h3 { color: var(--akk); }
+  .cheat.dat h3 { color: var(--dat); }
+  .cheat.gen h3 { color: var(--gen); }
+  .cheat p { font-size: .85rem; color: var(--muted); }
+  .cheat .q { color: var(--text); font-weight:600; }
+
+  /* ---- Sentence demo ---- */
+  .demo {
+    margin-top: 1.8rem; background: var(--card); border:1px solid var(--border);
+    border-radius: 16px; padding: 1.4rem 1.3rem;
+  }
+  .demo h2, .exo-block h2, .section-title {
+    font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:.4rem;
+  }
+  .demo .sentence { font-size: 1.25rem; margin: .9rem 0; line-height:1.9; }
+  .demo .tok { padding: .15rem .35rem; border-radius:6px; font-weight:600; cursor:default; }
+  .tok.nom { color: var(--nom); background: var(--nom-dim); }
+  .tok.akk { color: var(--akk); background: var(--akk-dim); }
+  .tok.dat { color: var(--dat); background: var(--dat-dim); }
+  .demo .gloss { color: var(--muted); font-size:.85rem; }
+
+  /* ---- Exercises ---- */
+  .exo-block { margin-top: 1.8rem; background: var(--card); border:1px solid var(--border); border-radius:16px; padding:1.4rem 1.3rem; }
+  .exo { padding: 1rem 0; border-bottom: 1px solid rgba(35,42,77,.5); }
+  .exo:last-child { border-bottom:none; }
+  .exo .q-text { font-size: 1rem; margin-bottom:.6rem; }
+  .exo .q-text .blank { color: var(--muted); border-bottom:1px dashed var(--muted); padding:0 1.4rem; }
+  .exo .fr { color: var(--muted); font-size:.82rem; display:block; margin-top:.2rem; }
+  .opts { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .opt {
+    cursor:pointer; border:1px solid var(--border); background:var(--bg2);
+    border-radius:8px; padding:.45rem .9rem; font-size:.92rem; font-weight:600;
+    color: var(--text); transition: all .18s;
+  }
+  .opt:hover { border-color:#4a5488; }
+  .opt.correct { background: var(--nom-dim); border-color: var(--nom); color: var(--nom); }
+  .opt.wrong { background: var(--akk-dim); border-color: var(--akk); color: var(--akk); }
+  .feedback { margin-top:.6rem; font-size:.85rem; min-height:1.2em; }
+  .feedback.ok { color: var(--nom); }
+  .feedback.no { color: var(--akk); }
+  .score { text-align:center; margin-top:1rem; color:var(--muted); font-size:.9rem; }
+
+  .section-title { text-align:center; margin: 2.4rem 0 .2rem; color: var(--text); }
+  .section-sub { text-align:center; color:var(--muted); font-size:.85rem; margin-bottom:.4rem; }
+
+  @media (max-width:640px){
+    thead th, tbody td { padding:.5rem .35rem; font-size:.82rem; }
+    td .form { font-size:.9rem; }
+    thead th .case-q { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Grammaire allemande · Référence</div>
+  <h1>Le tableau pivot des <span class="nom">4</span> <span class="akk">cas</span> <span class="dat">all</span><span class="gen">emands</span></h1>
+  <p class="sub">Clique sur un cas pour isoler ses formes · pronoms · articles · possessifs</p>
+</header>
+
+<main class="wrap">
+
+  <!-- selector -->
+  <div class="selector" id="selector">
+    <div class="pill active" data-c="all"><span class="dot"></span>Tout voir</div>
+    <div class="pill" data-c="nom"><span class="dot"></span>Nominatif</div>
+    <div class="pill" data-c="akk"><span class="dot"></span>Accusatif</div>
+    <div class="pill" data-c="dat"><span class="dot"></span>Datif</div>
+    <div class="pill" data-c="gen"><span class="dot"></span>Génitif</div>
+  </div>
+  <div class="question-hint" id="hint">Affiche les 4 cas côte à côte. Clique sur un cas pour le suivre verticalement.</div>
+
+  <!-- pivot table -->
+  <div class="pivot" id="pivot">
+    <table>
+      <thead>
+        <tr>
+          <th>&nbsp;</th>
+          <th class="case-col" data-c="nom"><span class="case-name">NOMINATIF</span><span class="case-q">Wer? (sujet)</span></th>
+          <th class="case-col" data-c="akk"><span class="case-name">ACCUSATIF</span><span class="case-q">Wen/Was? (COD)</span></th>
+          <th class="case-col" data-c="dat"><span class="case-name">DATIF</span><span class="case-q">Wem? (COI)</span></th>
+          <th class="case-col" data-c="gen"><span class="case-name">GÉNITIF</span><span class="case-q">Wessen? (poss.)</span></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"><!-- filled by JS --></tbody>
+    </table>
+  </div>
+
+  <!-- memory cheats -->
+  <div class="cheats">
+    <div class="cheat nom"><h3>Nominatif</h3><p><span class="q">Wer? / Was?</span> — celui qui fait l'action. Le <b style="color:var(--text)">sujet</b>.</p></div>
+    <div class="cheat akk"><h3>Accusatif</h3><p><span class="q">Wen? / Was?</span> — la cible directe de l'action. <b style="color:var(--text)">COD</b>. Si l'anglais dit <i>me/him/her/us/them</i> → souvent Akk.</p></div>
+    <div class="cheat dat"><h3>Datif</h3><p><span class="q">Wem?</span> — le <b style="color:var(--text)">destinataire</b>, celui qui reçoit. COI. <i>mir = me (qui reçoit)</i>.</p></div>
+    <div class="cheat gen"><h3>Génitif</h3><p><span class="q">Wessen?</span> — la <b style="color:var(--text)">possession</b>. « de qui / de quoi ». Souvent terminaison <b style="color:var(--text)">-s / -es / -er</b>.</p></div>
+  </div>
+
+  <!-- sentence demo -->
+  <div class="demo">
+    <h2>Une phrase, les cas en couleur</h2>
+    <div class="sentence">
+      <span class="tok nom">Der Mann</span>
+      gibt
+      <span class="tok dat">der Frau</span>
+      <span class="tok akk">das Geschenk</span>.
+    </div>
+    <div class="gloss">L'homme donne le cadeau à la femme.</div>
+    <div class="sentence" style="margin-top:1.2rem;">
+      <span class="tok nom">Ich</span>
+      gebe
+      <span class="tok dat">dir</span>
+      <span class="tok akk">ein Geschenk</span>.
+    </div>
+    <div class="gloss">Je te donne un cadeau — <b style="color:var(--dat)">dir</b> = qui reçoit (datif), <b style="color:var(--akk)">ein Geschenk</b> = ce qui est donné (accusatif).</div>
+  </div>
+
+  <!-- exercises -->
+  <h2 class="section-title">À toi de jouer 🎯</h2>
+  <p class="section-sub">Choisis la bonne forme. Correction immédiate.</p>
+  <div class="exo-block" id="exos"><!-- filled by JS --></div>
+  <div class="score" id="score">Score : 0 / 0</div>
+
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+const ROWS = [
+  { group: "Pronoms personnels" },
+  { label: "ich", en:"je", nom:"ich", akk:"mich", dat:"mir", gen:"meiner" },
+  { label: "du", en:"tu", nom:"du", akk:"dich", dat:"dir", gen:"deiner" },
+  { label: "er", en:"il", nom:"er", akk:"ihn", dat:"ihm", gen:"seiner" },
+  { label: "sie", en:"elle", nom:"sie", akk:"sie", dat:"ihr", gen:"ihrer", same:["nom","akk"] },
+  { label: "es", en:"cela", nom:"es", akk:"es", dat:"ihm", gen:"seiner", same:["nom","akk"] },
+  { label: "wir", en:"nous", nom:"wir", akk:"uns", dat:"uns", gen:"unser", same:["akk","dat"] },
+  { label: "ihr", en:"vous", nom:"ihr", akk:"euch", dat:"euch", gen:"euer", same:["akk","dat"] },
+  { label: "sie / Sie", en:"ils / vous (pol.)", nom:"sie", akk:"sie", dat:"ihnen", gen:"ihrer", same:["nom","akk"] },
+
+  { group: "Article défini (der/die/das)" },
+  { label: "masculin", en:"der", nom:"der", akk:"den", dat:"dem", gen:"des" },
+  { label: "féminin", en:"die", nom:"die", akk:"die", dat:"der", gen:"der", same:["nom","akk"] },
+  { label: "neutre", en:"das", nom:"das", akk:"das", dat:"dem", gen:"des", same:["nom","akk"] },
+  { label: "pluriel", en:"die", nom:"die", akk:"die", dat:"den", gen:"der", same:["nom","akk"] },
+
+  { group: "Article indéfini (ein) / négation (kein)" },
+  { label: "masculin", en:"ein/kein", nom:"ein", akk:"einen", dat:"einem", gen:"eines" },
+  { label: "féminin", en:"eine/keine", nom:"eine", akk:"eine", dat:"einer", gen:"einer", same:["nom","akk"] },
+  { label: "neutre", en:"ein/kein", nom:"ein", akk:"ein", dat:"einem", gen:"eines", same:["nom","akk"] },
+  { label: "pluriel", en:"keine", nom:"keine", akk:"keine", dat:"keinen", gen:"keiner", same:["nom","akk"] },
+
+  { group: "Possessif (ex. mein « mon »)" },
+  { label: "masculin", en:"mein", nom:"mein", akk:"meinen", dat:"meinem", gen:"meines" },
+  { label: "féminin", en:"meine", nom:"meine", akk:"meine", dat:"meiner", gen:"meiner", same:["nom","akk"] },
+  { label: "neutre", en:"mein", nom:"mein", akk:"mein", dat:"meinem", gen:"meines", same:["nom","akk"] },
+  { label: "pluriel", en:"meine", nom:"meine", akk:"meine", dat:"meinen", gen:"meiner", same:["nom","akk"] },
+];
+
+const CASES = ["nom","akk","dat","gen"];
+
+/* ---------- BUILD TABLE ---------- */
+const tbody = document.getElementById('tbody');
+ROWS.forEach(r => {
+  const tr = document.createElement('tr');
+  if (r.group) {
+    tr.className = 'group-head';
+    const td = document.createElement('td');
+    td.colSpan = 5;
+    td.textContent = r.group;
+    tr.appendChild(td);
+  } else {
+    const lab = document.createElement('td');
+    lab.className = 'row-label';
+    const enSpan = r.en ? `<span class="en">${r.en}</span>` : '';
+    lab.innerHTML = `${r.label}${enSpan}`;
+    tr.appendChild(lab);
+    CASES.forEach(c => {
+      const td = document.createElement('td');
+      td.className = 'col-' + c;
+      td.dataset.c = c;
+      const isSame = r.same && r.same.includes(c);
+      td.innerHTML = `<span class="form">${r[c]}</span>` + (isSame ? `<span class="same">= forme partagée</span>` : '');
+      tr.appendChild(td);
+    });
+  }
+  tbody.appendChild(tr);
+});
+
+/* ---------- FILTER ---------- */
+const pivot = document.getElementById('pivot');
+const hint = document.getElementById('hint');
+const HINTS = {
+  all: "Affiche les 4 cas côte à côte. Clique sur un cas pour le suivre verticalement.",
+  nom: "<b>Nominatif</b> — Wer? Le sujet, celui qui fait l'action.",
+  akk: "<b>Accusatif</b> — Wen/Was? Le complément d'objet direct (COD).",
+  dat: "<b>Datif</b> — Wem? Le destinataire, celui qui reçoit (COI). Ex : <b>mir</b> = à moi.",
+  gen: "<b>Génitif</b> — Wessen? La possession, « de qui / de quoi »."
+};
+
+function applyFilter(c) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.c === c));
+  hint.innerHTML = HINTS[c];
+  if (c === 'all') {
+    pivot.classList.remove('filtered');
+    document.querySelectorAll('#pivot td.on, #pivot th.on').forEach(e => e.classList.remove('on'));
+    return;
+  }
+  pivot.classList.add('filtered');
+  document.querySelectorAll('#pivot td, #pivot th.case-col').forEach(e => {
+    e.classList.toggle('on', e.dataset.c === c);
+  });
+}
+
+document.getElementById('selector').addEventListener('click', e => {
+  const pill = e.target.closest('.pill');
+  if (pill) applyFilter(pill.dataset.c);
+});
+document.querySelectorAll('th.case-col').forEach(th => {
+  th.addEventListener('click', () => applyFilter(th.dataset.c));
+});
+
+/* ---------- EXERCISES ---------- */
+const EXOS = [
+  { q: 'Sie liebt ___.', fr:"Elle m'aime.", opts:["ich","mich","mir"], a:"mich", why:"Aimer agit directement sur la cible → accusatif : mich." },
+  { q: 'Ich gebe ___ ein Buch.', fr:"Je te donne un livre.", opts:["du","dich","dir"], a:"dir", why:"« te » = destinataire qui reçoit → datif : dir." },
+  { q: 'Das ist ___ Auto.', fr:"C'est mon auto. (das Auto, neutre, sujet)", opts:["meinen","mein","meinem"], a:"mein", why:"Auto = neutre au nominatif → possessif sans terminaison : mein." },
+  { q: 'Ich helfe ___ Mann.', fr:"J'aide l'homme.", opts:["den","dem","der"], a:"dem", why:"helfen exige le datif → der Mann devient dem Mann." },
+  { q: 'Wir sehen ___ Frau.', fr:"Nous voyons la femme.", opts:["der","die","den"], a:"die", why:"sehen → COD accusatif. Féminin : die reste die." },
+  { q: 'Das Auto ___ Mannes ist neu.', fr:"La voiture de l'homme est neuve.", opts:["der","dem","des"], a:"des", why:"Possession → génitif masculin : des Mannes (+ -es au nom)." },
+];
+
+const exoBox = document.getElementById('exos');
+const scoreEl = document.getElementById('score');
+let done = 0, correct = 0;
+
+EXOS.forEach((ex, i) => {
+  const div = document.createElement('div');
+  div.className = 'exo';
+  const qhtml = ex.q.replace('___', '<span class="blank"></span>');
+  div.innerHTML = `<div class="q-text">${qhtml}<span class="fr">${ex.fr}</span></div>`;
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  let answered = false;
+  ex.opts.forEach(o => {
+    const b = document.createElement('div');
+    b.className = 'opt';
+    b.textContent = o;
+    b.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      done++;
+      if (o === ex.a) {
+        b.classList.add('correct');
+        fb.className = 'feedback ok';
+        fb.textContent = '✓ ' + ex.why;
+        correct++;
+      } else {
+        b.classList.add('wrong');
+        fb.className = 'feedback no';
+        fb.textContent = '✗ Réponse : ' + ex.a + ' — ' + ex.why;
+        [...opts.children].forEach(c => { if (c.textContent === ex.a) c.classList.add('correct'); });
+      }
+      scoreEl.textContent = `Score : ${correct} / ${done}`;
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);
+  div.appendChild(fb);
+  exoBox.appendChild(div);
+});
+</script>
+</body>
+</html>
